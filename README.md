@@ -20,7 +20,7 @@ Allt ändras i blocket `window.FORELLEN` högst upp i `index.html`:
 - `listNightly`, `listExtraGuest` – Airbnbs listpriser 2027 (1 100/1 150 kr för 2 gäster,
   +100 kr per extra gäst). `directDiscount: 0.10` ger direktpris 10 % under listpriset
   (avrundat till 5 kr: 990/1 035 kr, +90 kr). Sätt 0 för samma pris som Airbnb.
-- `weeklyDiscount`, `minNights`, `linenPerPerson` – vecka −15 %, minst 3 nätter, lakan 200 kr/person.
+- `stayDiscounts`, `minNights`, `linenPerPerson` – långvistelse −15/19/24/35 % från 7/14/21/28 nätter (samma steg som Airbnb), minst 3 nätter, lakan 200 kr/person.
   Prislistan och priskalkylatorn räknas fram ur dessa automatiskt.
 
 ## Betalning (PayPal)

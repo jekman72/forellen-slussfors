@@ -36,7 +36,8 @@ window.FORELLEN = {
   includedGuests: 2,
   maxGuests: 6,
   minNights: 3,
-  weeklyDiscount: 0.15,       // 7 nights or more, 0 to switch off
+  // Long-stay discounts, same steps as Airbnb: [nights or more, discount]. [] to switch off.
+  stayDiscounts: [[7, 0.15], [14, 0.19], [21, 0.24], [28, 0.35]],
   linenPerPerson: 200,
   house: { lat: 65.43064, lon: 16.26415 }
 };
@@ -44,6 +45,7 @@ window.FORELLEN = {
   var r5 = function(x){ return Math.round(x * (1 - C.directDiscount) / 5) * 5; };
   C.nightly = {}; for (var m = 1; m <= 12; m++) C.nightly[m] = r5(C.listNightly[m]);
   C.extraGuest = r5(C.listExtraGuest);
+  C.stayDiscount = function(n){ var d = 0; C.stayDiscounts.forEach(function(s){ if (n >= s[0]) d = s[1]; }); return d; };
 })(window.FORELLEN);
 </script>
 <style>
@@ -865,7 +867,7 @@ details p{padding:0 0 18px;color:var(--ink-2)}
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="i18n/strings.js?v=b4eb464d"></script>
+<script src="i18n/strings.js?v=55b14510"></script>
 <script>
 (function(){
   var C = window.FORELLEN;
@@ -971,7 +973,7 @@ details p{padding:0 0 18px;color:var(--ink-2)}
   (function(){ var ex = C.example; if (!ex) return;
     var extra = Math.max(0, ex.guests - C.includedGuests) * C.extraGuest, sek = 0;
     for (var em = 1; em <= 12; em++) sek = Math.max(sek, (C.nightly[em] + extra) * ex.nights);
-    if (ex.nights >= 7 && C.weeklyDiscount) sek = Math.round(sek * (1 - C.weeklyDiscount));
+    sek = Math.round(sek * (1 - C.stayDiscount(ex.nights)));
     function draw(rate){ var eur = Math.ceil(sek / rate / 10) * 10;
       $('heroEx').innerHTML = '<small>' + T('ex_lbl', 'Example') + '</small><span>' + T('ex_box', '{guests} · {nights} · max {sek} SEK (≈ €{eur})', {guests:W('guest', ex.guests), nights:W('night', ex.nights), sek:fmt(sek), eur:fmt(eur)}).replace(/\(≈ ([^)]*)\)/, '<span style="white-space:nowrap">(≈ $1)</span>') + '</span>';
       $('heroEx').hidden = false; }
@@ -991,7 +993,7 @@ details p{padding:0 0 18px;color:var(--ink-2)}
   Object.keys(groups).sort(function(a,b){return b-a;}).forEach(function(p){
     html += '<div class="pl"><span>' + ranges(groups[p]) + T('per_night', ', per night') + '</span><b>' + fmt(p) + ' SEK</b></div>'; });
   html += '<div class="pl"><span>' + T('price_for', 'Price is for {n} guests. Each extra guest, per night', {n:C.includedGuests}) + '</span><b>+' + fmt(C.extraGuest) + ' SEK</b></div>';
-  if (C.weeklyDiscount > 0) html += '<div class="pl"><span>' + T('week', 'Stay 7 nights or more') + '</span><b>−' + Math.round(C.weeklyDiscount*100) + ' %</b></div>';
+  C.stayDiscounts.forEach(function(s){ html += '<div class="pl"><span>' + T('stay_n', 'Stay {n} or more', {n:W('night', s[0])}) + '</span><b>−' + Math.round(s[1]*100) + ' %</b></div>'; });
   html += '<div class="pl"><span>' + T('min_stay', 'Minimum stay') + '</span><b>' + W('night', C.minNights) + '</b></div>';
   html += '<div class="pl"><span>' + T('cleaning', 'Cleaning fee (you clean before you leave)') + '</span><b>0 SEK</b></div>';
   html += '<div class="pl"><span>' + T('linen_pp', 'Bed linen &amp; towels, per person, on request') + '</span><b>' + fmt(C.linenPerPerson) + ' SEK</b></div>';
@@ -1026,14 +1028,14 @@ details p{padding:0 0 18px;color:var(--ink-2)}
     var base = 0, cur = new Date(a);
     for (var i = 0; i < nights; i++){ base += C.nightly[cur.getMonth()+1]; cur.setDate(cur.getDate()+1); }
     var extra = Math.max(0, guests - C.includedGuests) * C.extraGuest * nights;
-    var disc = nights >= 7 ? Math.round((base + extra) * C.weeklyDiscount) : 0;
+    var disc = Math.round((base + extra) * C.stayDiscount(nights));
     var lin = linen.checked ? guests * C.linenPerPerson : 0;
     var total = base + extra - disc + lin;
     var dfmt = function(x){ return x.toLocaleDateString(LOC[LANG], LANG === 'lt' ? {month:'long', day:'numeric'} : {weekday:'short', day:'numeric', month:'short'}); };
     var h = '<div class="ln" style="font-weight:600"><span>' + dfmt(a) + ' → ' + dfmt(d) + '</span><span>' + W('night', nights) + '</span></div>';
     h += '<div class="ln"><span>' + T('house', 'House') + ', ' + W('guest', guests) + '</span><span>' + fmt(base) + ' SEK</span></div>';
     if (extra) h += '<div class="ln"><span>' + T('extra', 'Extra guests: {c} × {nights}', {c:guests - C.includedGuests, nights:W('night', nights)}) + '</span><span>' + fmt(extra) + ' SEK</span></div>';
-    if (disc) h += '<div class="ln"><span>' + T('weekly', 'Weekly discount') + '</span><span>−' + fmt(disc) + ' SEK</span></div>';
+    if (disc) h += '<div class="ln"><span>' + T('long_disc', 'Long-stay discount') + '</span><span>−' + fmt(disc) + ' SEK</span></div>';
     if (lin) h += '<div class="ln"><span>' + T('linen', 'Linen &amp; towels') + ' × ' + guests + '</span><span>' + fmt(lin) + ' SEK</span></div>';
     h += '<div class="ln tot"><span>' + T('total', 'Estimated total') + '</span><span>' + fmt(total) + ' SEK</span></div><span class="muted">' + T('confirm', 'We confirm the final price in our reply.') + '</span>';
     quote.innerHTML = h;
