@@ -413,7 +413,7 @@ details p{padding:0 0 18px;color:var(--ink-2)}
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-fish"/></svg>Forellen</a>
-    <div class="lang" role="group" aria-label="Language"><a href="?lang=en" data-lang="en" hreflang="en">EN</a><a href="?lang=lv" data-lang="lv" hreflang="lv">LV</a><a href="?lang=lt" data-lang="lt" hreflang="lt">LT</a><a href="?lang=pl" data-lang="pl" hreflang="pl">PL</a></div>
+    <div class="lang" role="group" aria-label="Language"><a href="?lang=en" data-lang="en" hreflang="en">EN</a><a href="?lang=lv" data-lang="lv" hreflang="lv">LV</a><a href="?lang=lt" data-lang="lt" hreflang="lt">LT</a><a href="?lang=pl" data-lang="pl" hreflang="pl">PL</a><a href="?lang=de" data-lang="de" hreflang="de">DE</a></div>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav class="nav-links" id="navLinks" aria-label="Sections">
       <a data-i18n="fishing" href="#fishing">Fishing</a>
@@ -877,19 +877,19 @@ details p{padding:0 0 18px;color:var(--ink-2)}
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="i18n/strings.js?v=6e34d233"></script>
+<script src="i18n/strings.js?v=9670c1aa"></script>
 <script>
 (function(){
   var C = window.FORELLEN;
 
   /* ---------- language ---------- */
-  var LANGS = ['en','lv','lt','pl'], LOC = {en:'en-GB', lv:'lv-LV', lt:'lt-LT', pl:'pl-PL'};
+  var LANGS = ['en','lv','lt','pl','de'], LOC = {en:'en-GB', lv:'lv-LV', lt:'lt-LT', pl:'pl-PL', de:'de-DE'};
   var LANG = (function(){
     var q = new URLSearchParams(location.search).get('lang');
     if (LANGS.indexOf(q) >= 0){ try { localStorage.setItem('lang', q); } catch(e){} return q; }
     try { var st = localStorage.getItem('lang'); if (LANGS.indexOf(st) >= 0) return st; } catch(e){}
     var nl = navigator.languages || [navigator.language || ''];
-    for (var i = 0; i < nl.length; i++){ var x = String(nl[i]).slice(0,2).toLowerCase(); if (x === 'lv' || x === 'lt' || x === 'pl') return x; if (x === 'en' || x === 'sv') return 'en'; }
+    for (var i = 0; i < nl.length; i++){ var x = String(nl[i]).slice(0,2).toLowerCase(); if (x === 'lv' || x === 'lt' || x === 'pl' || x === 'de') return x; if (x === 'en' || x === 'sv') return 'en'; }
     return 'en';
   })();
   var D = (window.I18N && window.I18N[LANG]) || {};
@@ -1184,7 +1184,7 @@ details p{padding:0 0 18px;color:var(--ink-2)}
       arr = iso(d); dep = iso(e2); }
     var u = new URL(a.href.split('?')[0]);
     if (u.hostname.indexOf('booking.com') >= 0){
-      u.pathname = u.pathname.replace(/(\.[a-z]{2}(-[a-z]{2})?)?\.html$/, '.' + ({en:'en-gb', lv:'lv', lt:'lt', pl:'pl'}[LANG] || 'en-gb') + '.html');
+      u.pathname = u.pathname.replace(/(\.[a-z]{2}(-[a-z]{2})?)?\.html$/, '.' + ({en:'en-gb', lv:'lv', lt:'lt', pl:'pl', de:'de'}[LANG] || 'en-gb') + '.html');
       u.search = new URLSearchParams({checkin:arr, checkout:dep, group_adults:'2', group_children:'0', no_rooms:'1'}).toString();
     } else {
       u.search = new URLSearchParams({check_in:arr, check_out:dep, adults:'2'}).toString();
