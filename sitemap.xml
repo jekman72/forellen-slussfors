@@ -4,6 +4,7 @@
     <loc>https://forellenslussfors.se/</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://forellenslussfors.se/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://forellenslussfors.se/?lang=sv"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forellenslussfors.se/?lang=de"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://forellenslussfors.se/?lang=pl"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://forellenslussfors.se/?lang=lt"/>
@@ -14,6 +15,7 @@
     <loc>https://forellenslussfors.se/?lang=de</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://forellenslussfors.se/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://forellenslussfors.se/?lang=sv"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forellenslussfors.se/?lang=de"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://forellenslussfors.se/?lang=pl"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://forellenslussfors.se/?lang=lt"/>
@@ -24,6 +26,7 @@
     <loc>https://forellenslussfors.se/?lang=pl</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://forellenslussfors.se/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://forellenslussfors.se/?lang=sv"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forellenslussfors.se/?lang=de"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://forellenslussfors.se/?lang=pl"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://forellenslussfors.se/?lang=lt"/>
@@ -34,6 +37,7 @@
     <loc>https://forellenslussfors.se/?lang=lt</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://forellenslussfors.se/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://forellenslussfors.se/?lang=sv"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forellenslussfors.se/?lang=de"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://forellenslussfors.se/?lang=pl"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://forellenslussfors.se/?lang=lt"/>
@@ -44,6 +48,18 @@
     <loc>https://forellenslussfors.se/?lang=lv</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://forellenslussfors.se/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://forellenslussfors.se/?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://forellenslussfors.se/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://forellenslussfors.se/?lang=pl"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://forellenslussfors.se/?lang=lt"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://forellenslussfors.se/?lang=lv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://forellenslussfors.se/"/>
+  </url>
+  <url>
+    <loc>https://forellenslussfors.se/?lang=sv</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://forellenslussfors.se/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://forellenslussfors.se/?lang=sv"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://forellenslussfors.se/?lang=de"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://forellenslussfors.se/?lang=pl"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://forellenslussfors.se/?lang=lt"/>

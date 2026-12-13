@@ -93,9 +93,12 @@ def main():
         if "facebook" in ref or ref.startswith("l.facebook") or ref == "fb.com": ref = "Facebook"
         c_ref[ref] += v
         p = d["requestPath"] or "/"
-        if p.startswith("/lv"): c_path["lettiska"] += v
+        if p.startswith("/go/"): c_path["FB " + p.strip("/").split("/")[1]] += v
+        elif p.startswith("/lv"): c_path["lettiska"] += v
         elif p.startswith("/lt"): c_path["litauiska"] += v
         elif p.startswith("/pl"): c_path["polska"] += v
+        elif p.startswith("/sv"): c_path["svenska"] += v
+        elif p.startswith("/de"): c_path["tyska"] += v
         c_dev["mobil" if (d["deviceType"] or "").lower() == "mobile" else "dator"] += v
 
     def top(c, n=3): return ", ".join(f"{k} {v}" for k, v in c.most_common(n)) or "-"
@@ -105,7 +108,7 @@ def main():
         lines.append("Länder: " + top(c_country))
         lines.append("Från: " + top(c_ref))
         extra = []
-        if c_path: extra.append("via " + top(c_path, 2) + " länk")
+        if c_path: extra.append("via " + top(c_path, 3) + " länk")
         extra.append(top(c_dev, 2))
         lines.append(" · ".join(extra))
     text = "\n".join(lines)

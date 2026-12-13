@@ -316,5 +316,7 @@
  "js.wx.lightsnow": "Leichter Schneefall",
  "js.wx.snow": "Schnee",
  "js.wx.heavysnow": "Starker Schneefall",
- "js.wx.thunder": "Gewitter"
+ "js.wx.thunder": "Gewitter",
+ "open-water": "Offenes Wasser",
+ "on-the-ice": "Auf dem Eis"
 }
