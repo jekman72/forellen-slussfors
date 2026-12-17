@@ -84,7 +84,7 @@ def main():
     prev = [per_day.get((day - dt.timedelta(days=i)).isoformat(), (0, 0))[0] for i in range(1, 8)]
     avg = sum(prev) / 7
 
-    c_country, c_ref, c_path, c_dev = Counter(), Counter(), Counter(), Counter()
+    c_country, c_ref, c_path, c_lang, c_dev = Counter(), Counter(), Counter(), Counter(), Counter()
     for g in acc["detail"]:
         d, v = g["dimensions"], g["count"]  # page views, so details show even without "visits"
         c_country[COUNTRY_SV.get(d["countryName"], d["countryName"] or "?")] += v
@@ -94,11 +94,11 @@ def main():
         c_ref[ref] += v
         p = d["requestPath"] or "/"
         if p.startswith("/go/"): c_path["FB " + p.strip("/").split("/")[1]] += v
-        elif p.startswith("/lv"): c_path["lettiska"] += v
-        elif p.startswith("/lt"): c_path["litauiska"] += v
-        elif p.startswith("/pl"): c_path["polska"] += v
-        elif p.startswith("/sv"): c_path["svenska"] += v
-        elif p.startswith("/de"): c_path["tyska"] += v
+        elif p.startswith("/lv"): c_lang["lettiska"] += v
+        elif p.startswith("/lt"): c_lang["litauiska"] += v
+        elif p.startswith("/pl"): c_lang["polska"] += v
+        elif p.startswith("/sv"): c_lang["svenska"] += v
+        elif p.startswith("/de"): c_lang["tyska"] += v
         c_dev["mobil" if (d["deviceType"] or "").lower() == "mobile" else "dator"] += v
 
     def top(c, n=3): return ", ".join(f"{k} {v}" for k, v in c.most_common(n)) or "-"
@@ -107,6 +107,7 @@ def main():
     if views:
         lines.append("Länder: " + top(c_country))
         lines.append("Från: " + top(c_ref))
+        if c_lang: lines.append("Språksidor: " + top(c_lang))
         extra = []
         if c_path: extra.append("via " + top(c_path, 3) + " länk")
         extra.append(top(c_dev, 2))

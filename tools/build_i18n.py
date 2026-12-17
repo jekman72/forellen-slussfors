@@ -29,7 +29,10 @@ import hashlib
 ver = hashlib.sha1(js.encode('utf-8')).hexdigest()[:8]
 ip = os.path.join(ROOT, 'index.html')
 html = open(ip, encoding='utf-8').read()
-new = re.sub(r'src="i18n/strings\.js(\?v=[0-9a-f]+)?"', 'src="i18n/strings.js?v=' + ver + '"', html)
+new = re.sub(r'src="/i18n/strings\.js(\?v=[0-9a-f]+)?"', 'src="/i18n/strings.js?v=' + ver + '"', html)
 if new != html:
     open(ip, 'w', encoding='utf-8').write(new)
 print('index.html uses strings.js?v=' + ver)
+# Rebuild the language pages (/sv/, /lv/ ...) from the same texts
+import runpy
+runpy.run_path(os.path.join(ROOT, 'tools', 'build_pages.py'), run_name='__main__')

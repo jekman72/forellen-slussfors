@@ -48,10 +48,15 @@ sidan blir aldrig mer aktuell än senaste körningen. Gäster bekräftas ändå 
 cd ~/forellen-slussfors && python3 -m http.server 8093
 ```
 
-## Språk (EN · LV · LT · PL · DE)
-Sidan finns på engelska, lettiska, litauiska, polska och tyska. Språket väljs med EN/LV/LT/PL/DE i menyn,
-med `?lang=lv`, via korta adresserna forellenslussfors.se/lv, /lt, /pl och /de (för Facebook),
-eller automatiskt efter telefonens språk.
+## Språk (EN · SV · LV · LT · PL · DE)
+Engelska ligger på `/`. Svenska, lettiska, litauiska, polska och tyska har egna riktiga sidor:
+`/sv/`, `/lv/`, `/lt/`, `/pl/` och `/de/` (så att Google hittar dem). De **byggs** ur `index.html` och
+`i18n/*.json`, redigera dem aldrig för hand. Gamla länkar som `/?lang=pl` skickas vidare till `/pl/`.
+På `/` visas sidan automatiskt på telefonens språk.
+
+- Efter en ändring i `index.html` (pris, text, kod): `python3 tools/build_pages.py` (även `sitemap.xml`).
+- Efter en ändrad översättning: `python3 tools/build_i18n.py` (bygger `strings.js` och sedan språksidorna).
+
 
 - Texter i HTML är märkta med `data-i18n="nyckel"`. Engelska källan: `i18n/en.json`.
 - Översättningar: `i18n/lv.json`, `i18n/lt.json`, `i18n/pl.json` och `i18n/de.json` (nycklar `js.*` är texter som skapas i

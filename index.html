@@ -3,18 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* old links such as /?lang=pl go to the language's own page, /pl/ (only on the English page) */
+(function(){ try { var q = new URLSearchParams(location.search), l = q.get('lang');
+  if (document.documentElement.lang === 'en' && /^(sv|lv|lt|pl|de)$/.test(l)){ q.delete('lang'); q = q.toString(); location.replace('/' + l + '/' + (q ? '?' + q : '') + location.hash); }
+} catch(e){} })();</script>
 <title>Forellen Slussfors · Angler's guesthouse in Swedish Lapland</title>
 <meta name="description" content="Book Forellen directly: a whole guesthouse for up to six in Slussfors, Swedish Lapland. Arctic char, trout, grayling and whitefish minutes from the door.">
 <meta property="og:title" content="Forellen Slussfors · Angler's guesthouse in Swedish Lapland">
 <meta property="og:description" content="Whole house for up to six, five minutes on foot from Lake Storuman. Book directly with the owners.">
+<meta property="og:url" content="https://forellenslussfors.se/">
 <meta property="og:image" content="https://forellenslussfors.se/images/house-summer.jpg">
 <meta name="theme-color" content="#0B1E1D">
+<link rel="canonical" href="https://forellenslussfors.se/">
 <link rel="alternate" hreflang="en" href="https://forellenslussfors.se/">
-<link rel="alternate" hreflang="sv" href="https://forellenslussfors.se/?lang=sv">
-<link rel="alternate" hreflang="de" href="https://forellenslussfors.se/?lang=de">
-<link rel="alternate" hreflang="pl" href="https://forellenslussfors.se/?lang=pl">
-<link rel="alternate" hreflang="lt" href="https://forellenslussfors.se/?lang=lt">
-<link rel="alternate" hreflang="lv" href="https://forellenslussfors.se/?lang=lv">
+<link rel="alternate" hreflang="sv" href="https://forellenslussfors.se/sv/">
+<link rel="alternate" hreflang="de" href="https://forellenslussfors.se/de/">
+<link rel="alternate" hreflang="pl" href="https://forellenslussfors.se/pl/">
+<link rel="alternate" hreflang="lt" href="https://forellenslussfors.se/lt/">
+<link rel="alternate" hreflang="lv" href="https://forellenslussfors.se/lv/">
 <link rel="alternate" hreflang="x-default" href="https://forellenslussfors.se/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "additionalType": "https://schema.org/VacationRental", "name": "Forellen Slussfors", "url": "https://forellenslussfors.se/", "description": "Angler's guesthouse in Slussfors, Swedish Lapland. Whole house for up to six guests, five minutes on foot from Lake Storuman. Arctic char, trout, grayling and whitefish.", "image": "https://forellenslussfors.se/images/house-summer.jpg", "address": {"@type": "PostalAddress", "streetAddress": "Gamlavägen 16", "postalCode": "923 97", "addressLocality": "Slussfors", "addressRegion": "Västerbotten", "addressCountry": "SE"}, "geo": {"@type": "GeoCoordinates", "latitude": 65.43064, "longitude": 16.26415}, "priceRange": "990–1035 SEK per night", "currenciesAccepted": "SEK", "petsAllowed": true, "numberOfRooms": 2, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Free parking", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Smokehouse", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Freezer", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Pets allowed", "value": true}, {"@type": "LocationFeatureSpecification", "name": "All rooms on one level", "value": true}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,7 +125,7 @@ section{scroll-margin-top:72px}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;isolation:isolate;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:-2;background:url(images/lake-view.jpg) center 60%/cover no-repeat;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url(/images/lake-view.jpg) center 60%/cover no-repeat;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate}
 @keyframes drift{to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,16,15,.55) 0%,rgba(6,16,15,.05) 30%,rgba(6,16,15,.25) 55%,rgba(6,16,15,.88) 100%)}
 .hero-in{max-width:var(--wrap);width:100%;margin:0 auto;padding:120px 20px 56px;display:grid;gap:22px}
@@ -421,7 +427,7 @@ details p{padding:0 0 18px;color:var(--ink-2)}
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-fish"/></svg>Forellen</a>
-    <div class="lang" role="group" aria-label="Language"><a href="?lang=en" data-lang="en" hreflang="en">EN</a><a href="?lang=sv" data-lang="sv" hreflang="sv">SV</a><a href="?lang=lv" data-lang="lv" hreflang="lv">LV</a><a href="?lang=lt" data-lang="lt" hreflang="lt">LT</a><a href="?lang=pl" data-lang="pl" hreflang="pl">PL</a><a href="?lang=de" data-lang="de" hreflang="de">DE</a></div>
+    <div class="lang" role="group" aria-label="Language"><a href="/" data-lang="en" hreflang="en">EN</a><a href="/sv/" data-lang="sv" hreflang="sv">SV</a><a href="/lv/" data-lang="lv" hreflang="lv">LV</a><a href="/lt/" data-lang="lt" hreflang="lt">LT</a><a href="/pl/" data-lang="pl" hreflang="pl">PL</a><a href="/de/" data-lang="de" hreflang="de">DE</a></div>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav class="nav-links" id="navLinks" aria-label="Sections">
       <a data-i18n="fishing" href="#fishing">Fishing</a>
@@ -621,21 +627,21 @@ details p{padding:0 0 18px;color:var(--ink-2)}
     <div class="legend"><span><i style="background:var(--ice)"></i><span data-i18n="open-water">Open water</span></span><span><i style="background:#D9EEF0"></i><span data-i18n="on-the-ice">On the ice</span></span><span data-i18n="our-rough-guide-ice-and-seasons-vary-fro" class="m-hide">Our rough guide. Ice and seasons vary from year to year, and the licence page has the rules that apply.</span></div>
 
     <div class="catch">
-      <figure class="c1 reveal"><img src="images/brown-trout.jpg" alt="A spotted brown trout held over the boat" loading="lazy"><figcaption data-i18n="brown-trout-2">Brown trout</figcaption></figure>
-      <figure class="c2 reveal"><img src="images/boat-fishing.jpg" alt="Angler casting from a boat on open water in sunshine" loading="lazy"><figcaption data-i18n="from-the-boat">From the boat</figcaption></figure>
-      <figure class="c3 reveal"><img src="images/arctic-char.jpg" alt="An Arctic char with a red belly lying on the snow" loading="lazy"><figcaption data-i18n="char-on-the-ice">Char on the ice</figcaption></figure>
-      <figure class="c4 reveal"><img src="images/ice-fishing.jpg" alt="Ice fishing hole and a red box on the frozen lake" loading="lazy"><figcaption data-i18n="ice-fishing">Ice fishing</figcaption></figure>
-      <figure class="c5 reveal"><img src="images/river-wading.jpg" alt="Anglers wading in a fast-flowing river" loading="lazy"><figcaption data-i18n="in-the-rapids">In the rapids</figcaption></figure>
-      <figure class="c6 reveal"><img src="images/rainbow-trout.jpg" alt="A rainbow trout held by an angler in a life jacket" loading="lazy"><figcaption data-i18n="rainbow-trout">Rainbow trout</figcaption></figure>
-      <figure class="c7 reveal"><img src="images/ice-catch.jpg" alt="A day's catch from ice fishing, laid out in rows on the snow" loading="lazy"><figcaption data-i18n="a-good-day-on-the-ice">A good day on the ice</figcaption></figure>
+      <figure class="c1 reveal"><img src="/images/brown-trout.jpg" alt="A spotted brown trout held over the boat" loading="lazy"><figcaption data-i18n="brown-trout-2">Brown trout</figcaption></figure>
+      <figure class="c2 reveal"><img src="/images/boat-fishing.jpg" alt="Angler casting from a boat on open water in sunshine" loading="lazy"><figcaption data-i18n="from-the-boat">From the boat</figcaption></figure>
+      <figure class="c3 reveal"><img src="/images/arctic-char.jpg" alt="An Arctic char with a red belly lying on the snow" loading="lazy"><figcaption data-i18n="char-on-the-ice">Char on the ice</figcaption></figure>
+      <figure class="c4 reveal"><img src="/images/ice-fishing.jpg" alt="Ice fishing hole and a red box on the frozen lake" loading="lazy"><figcaption data-i18n="ice-fishing">Ice fishing</figcaption></figure>
+      <figure class="c5 reveal"><img src="/images/river-wading.jpg" alt="Anglers wading in a fast-flowing river" loading="lazy"><figcaption data-i18n="in-the-rapids">In the rapids</figcaption></figure>
+      <figure class="c6 reveal"><img src="/images/rainbow-trout.jpg" alt="A rainbow trout held by an angler in a life jacket" loading="lazy"><figcaption data-i18n="rainbow-trout">Rainbow trout</figcaption></figure>
+      <figure class="c7 reveal"><img src="/images/ice-catch.jpg" alt="A day's catch from ice fishing, laid out in rows on the snow" loading="lazy"><figcaption data-i18n="a-good-day-on-the-ice">A good day on the ice</figcaption></figure>
     </div>
     <div class="real-head reveal"><h3 data-i18n="real-catches-h">Real catches from our waters</h3><p data-i18n="real-catches-p">Summer 2025 and 2026, all a short drive from the house.</p></div>
     <div class="real">
-      <figure class="reveal"><img src="images/catch-char-river-2.jpg" alt="A large Arctic char held up in a boat in Sparmanselet by the char farm" loading="lazy"><figcaption data-i18n="real-big-char">Big char · by the char farm</figcaption></figure>
-      <figure class="reveal"><img src="images/catch-char-skansnas.jpg" alt="A red-bellied Arctic char lifted from the landing net on Skansnässjön" loading="lazy"><figcaption data-i18n="real-char-skansnas">Char · Skansnässjön</figcaption></figure>
-      <figure class="reveal"><img src="images/catch-brown-trout-jarvsjon.jpg" alt="A heavily spotted brown trout held over the boat on Järvsjön" loading="lazy"><figcaption data-i18n="real-trout-jarvsjon">Brown trout · Järvsjön</figcaption></figure>
-      <figure class="reveal"><img src="images/catch-rainbow-river.jpg" alt="A large rainbow trout held by an angler in a life jacket in Sparmanselet" loading="lazy"><figcaption data-i18n="real-rainbow-sparmansel">Rainbow trout · Sparmanselet</figcaption></figure>
-      <figure class="reveal"><img src="images/catch-char-river-1.jpg" alt="An Arctic char held by an angler sitting in the boat on the Ume River" loading="lazy"><figcaption data-i18n="real-char-river">Char · Ume River</figcaption></figure>
+      <figure class="reveal"><img src="/images/catch-char-river-2.jpg" alt="A large Arctic char held up in a boat in Sparmanselet by the char farm" loading="lazy"><figcaption data-i18n="real-big-char">Big char · by the char farm</figcaption></figure>
+      <figure class="reveal"><img src="/images/catch-char-skansnas.jpg" alt="A red-bellied Arctic char lifted from the landing net on Skansnässjön" loading="lazy"><figcaption data-i18n="real-char-skansnas">Char · Skansnässjön</figcaption></figure>
+      <figure class="reveal"><img src="/images/catch-brown-trout-jarvsjon.jpg" alt="A heavily spotted brown trout held over the boat on Järvsjön" loading="lazy"><figcaption data-i18n="real-trout-jarvsjon">Brown trout · Järvsjön</figcaption></figure>
+      <figure class="reveal"><img src="/images/catch-rainbow-river.jpg" alt="A large rainbow trout held by an angler in a life jacket in Sparmanselet" loading="lazy"><figcaption data-i18n="real-rainbow-sparmansel">Rainbow trout · Sparmanselet</figcaption></figure>
+      <figure class="reveal"><img src="/images/catch-char-river-1.jpg" alt="An Arctic char held by an angler sitting in the boat on the Ume River" loading="lazy"><figcaption data-i18n="real-char-river">Char · Ume River</figcaption></figure>
     </div>
   </div>
 </section>
@@ -706,21 +712,21 @@ details p{padding:0 0 18px;color:var(--ink-2)}
     </div>
 
     <div class="gallery" id="gallery">
-      <button class="g-wide g-tall"><img src="images/house-summer.jpg" alt="The red house and its large lawn in early summer" loading="lazy"></button>
-      <button class="g-tall"><img src="images/house-front.jpg" alt="Front of the house with the porch on a sunny day" loading="lazy"></button>
-      <button class="g-tall"><img src="images/living-room-fireplace.jpg" alt="Living room with fireplace, armchairs and a soft rug" loading="lazy"></button>
-      <button class="g-wide"><img src="images/lounge.jpg" alt="Sofa corner with forest wallpaper" loading="lazy"></button>
-      <button><img src="images/kitchen-dining.jpg" alt="Kitchen with round dining table" loading="lazy"></button>
-      <button><img src="images/bedroom-1.jpg" alt="Bedroom with a large double bed" loading="lazy"></button>
-      <button><img src="images/bedroom-bunk.jpg" alt="Second bedroom with double bed and bunk bed" loading="lazy"></button>
-      <button><img src="images/fireplace.jpg" alt="Fire burning in the open fireplace" loading="lazy"></button>
-      <button class="g-wide"><img src="images/garden.jpg" alt="Garden with lawn, seating and red outbuildings" loading="lazy"></button>
-      <button><img src="images/kitchen.jpg" alt="Kitchen with white cabinets" loading="lazy"></button>
-      <button><img src="images/bathroom.jpg" alt="Bathroom with shower and washing machine" loading="lazy"></button>
-      <button class="g-wide"><img src="images/house-winter-night.jpg" alt="The house on a snowy winter evening" loading="lazy"></button>
-      <button><img src="images/house-autumn-frost.jpg" alt="The house on a frosty autumn morning" loading="lazy"></button>
-      <button><img src="images/workspace.jpg" alt="Desk with a lamp for remote work" loading="lazy"></button>
-      <button class="g-wide"><img src="images/floor-plan.jpg" alt="Floor plan of the house" loading="lazy"></button>
+      <button class="g-wide g-tall"><img src="/images/house-summer.jpg" alt="The red house and its large lawn in early summer" loading="lazy"></button>
+      <button class="g-tall"><img src="/images/house-front.jpg" alt="Front of the house with the porch on a sunny day" loading="lazy"></button>
+      <button class="g-tall"><img src="/images/living-room-fireplace.jpg" alt="Living room with fireplace, armchairs and a soft rug" loading="lazy"></button>
+      <button class="g-wide"><img src="/images/lounge.jpg" alt="Sofa corner with forest wallpaper" loading="lazy"></button>
+      <button><img src="/images/kitchen-dining.jpg" alt="Kitchen with round dining table" loading="lazy"></button>
+      <button><img src="/images/bedroom-1.jpg" alt="Bedroom with a large double bed" loading="lazy"></button>
+      <button><img src="/images/bedroom-bunk.jpg" alt="Second bedroom with double bed and bunk bed" loading="lazy"></button>
+      <button><img src="/images/fireplace.jpg" alt="Fire burning in the open fireplace" loading="lazy"></button>
+      <button class="g-wide"><img src="/images/garden.jpg" alt="Garden with lawn, seating and red outbuildings" loading="lazy"></button>
+      <button><img src="/images/kitchen.jpg" alt="Kitchen with white cabinets" loading="lazy"></button>
+      <button><img src="/images/bathroom.jpg" alt="Bathroom with shower and washing machine" loading="lazy"></button>
+      <button class="g-wide"><img src="/images/house-winter-night.jpg" alt="The house on a snowy winter evening" loading="lazy"></button>
+      <button><img src="/images/house-autumn-frost.jpg" alt="The house on a frosty autumn morning" loading="lazy"></button>
+      <button><img src="/images/workspace.jpg" alt="Desk with a lamp for remote work" loading="lazy"></button>
+      <button class="g-wide"><img src="/images/floor-plan.jpg" alt="Floor plan of the house" loading="lazy"></button>
     </div>
     <button data-i18n="see-all-photos" type="button" class="btn btn-line gal-more" id="galMore" style="color:var(--ink);border-color:var(--deep)">See all photos</button>
   </div>
@@ -734,9 +740,9 @@ details p{padding:0 0 18px;color:var(--ink-2)}
       <h2 data-i18n="light-all-night-then-snow-and-northern-l">Light all night, then snow and northern lights</h2>
     </div>
     <div class="seasons">
-      <article class="season reveal"><img src="images/cloudberries-cup.jpg" alt="A mug full of cloudberries held over a mire" loading="lazy"><div><span data-i18n="summer-autumn" class="kicker" style="color:var(--ice)">Summer &amp; autumn</span><h3 data-i18n="midnight-sun-and-cloudberries">Light summer nights and cloudberries</h3><p data-i18n="hike-pick-berries-and-mushrooms-play-dis">Hike, pick berries and mushrooms, play disc golf, and fish late into the bright night.</p></div></article>
-      <article class="season reveal"><img src="images/snowmobile-sunset.jpg" alt="Snowmobile on a frozen lake under a red sunset sky" loading="lazy"><div><span data-i18n="winter" class="kicker" style="color:var(--ice)">Winter</span><h3 data-i18n="ice-snow-and-northern-lights">Ice, snow and northern lights</h3><p data-i18n="ice-fishing-for-char-and-whitefish-ski-t">Ice fishing for char and whitefish, ski the trail behind the house, and watch for aurora on clear nights.</p></div></article>
-      <article class="season reveal"><img src="images/reindeer-yard.jpg" alt="Two reindeer walking past a red barn in spring snow" loading="lazy"><div><span data-i18n="all-year" class="kicker" style="color:var(--ice)">All year</span><h3 data-i18n="mountains-within-reach">Mountains within easy reach</h3><p data-i18n="hemavan-t-rnaby-and-kittelfj-ll-are-abou">Tärnaby (about 50 min), Kittelfjäll (about 1 h) and Hemavan (about 1 h 10 min) offer alpine skiing and high-fell hiking. Reindeer may pass the house.</p></div></article>
+      <article class="season reveal"><img src="/images/cloudberries-cup.jpg" alt="A mug full of cloudberries held over a mire" loading="lazy"><div><span data-i18n="summer-autumn" class="kicker" style="color:var(--ice)">Summer &amp; autumn</span><h3 data-i18n="midnight-sun-and-cloudberries">Light summer nights and cloudberries</h3><p data-i18n="hike-pick-berries-and-mushrooms-play-dis">Hike, pick berries and mushrooms, play disc golf, and fish late into the bright night.</p></div></article>
+      <article class="season reveal"><img src="/images/snowmobile-sunset.jpg" alt="Snowmobile on a frozen lake under a red sunset sky" loading="lazy"><div><span data-i18n="winter" class="kicker" style="color:var(--ice)">Winter</span><h3 data-i18n="ice-snow-and-northern-lights">Ice, snow and northern lights</h3><p data-i18n="ice-fishing-for-char-and-whitefish-ski-t">Ice fishing for char and whitefish, ski the trail behind the house, and watch for aurora on clear nights.</p></div></article>
+      <article class="season reveal"><img src="/images/reindeer-yard.jpg" alt="Two reindeer walking past a red barn in spring snow" loading="lazy"><div><span data-i18n="all-year" class="kicker" style="color:var(--ice)">All year</span><h3 data-i18n="mountains-within-reach">Mountains within easy reach</h3><p data-i18n="hemavan-t-rnaby-and-kittelfj-ll-are-abou">Tärnaby (about 50 min), Kittelfjäll (about 1 h) and Hemavan (about 1 h 10 min) offer alpine skiing and high-fell hiking. Reindeer may pass the house.</p></div></article>
     </div>
     <div class="now reveal" id="nowBox">
       <figure class="now-cam" id="camFig">
@@ -889,16 +895,20 @@ details p{padding:0 0 18px;color:var(--ink-2)}
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="i18n/strings.js?v=61ab4e9f"></script>
+<script src="/i18n/strings.js?v=5baf5c67"></script>
 <script>
 (function(){
   var C = window.FORELLEN;
 
   /* ---------- language ---------- */
   var LANGS = ['en','sv','lv','lt','pl','de'], LOC = {en:'en-GB', sv:'sv-SE', lv:'lv-LV', lt:'lt-LT', pl:'pl-PL', de:'de-DE'};
+  // /sv/, /lv/, /lt/, /pl/ and /de/ are built by tools/build_pages.py: text already translated, fixed language.
+  var PAGE = document.documentElement.getAttribute('data-page-lang');
+  function keepLang(l){ try { localStorage.setItem('lang', l); } catch(e){} }
   var LANG = (function(){
+    if (PAGE){ keepLang(PAGE); return PAGE; }
     var q = new URLSearchParams(location.search).get('lang');
-    if (LANGS.indexOf(q) >= 0){ try { localStorage.setItem('lang', q); } catch(e){} return q; }
+    if (LANGS.indexOf(q) >= 0){ keepLang(q); return q; }
     try { var st = localStorage.getItem('lang'); if (LANGS.indexOf(st) >= 0) return st; } catch(e){}
     var nl = navigator.languages || [navigator.language || ''];
     for (var i = 0; i < nl.length; i++){ var x = String(nl[i]).slice(0,2).toLowerCase(); if (x === 'sv' || x === 'lv' || x === 'lt' || x === 'pl' || x === 'de') return x; if (x === 'en' || x === 'nb' || x === 'no' || x === 'da') return 'en'; }
@@ -913,8 +923,9 @@ details p{padding:0 0 18px;color:var(--ink-2)}
     var forms = f || en, k = plural(n); return n + ' ' + (forms[k] || forms.other || forms.many); }
   function cap(x){ return x.charAt(0).toUpperCase() + x.slice(1); }
   document.documentElement.lang = LANG;
-  document.querySelectorAll('.lang a').forEach(function(a){ a.setAttribute('aria-current', a.dataset.lang === LANG); });
-  if (LANG !== 'en'){
+  document.querySelectorAll('.lang a').forEach(function(a){ a.setAttribute('aria-current', a.dataset.lang === LANG);
+    ['click','auxclick'].forEach(function(ev){ a.addEventListener(ev, function(){ keepLang(a.dataset.lang); }); }); });
+  if (LANG !== 'en' && !PAGE){
     document.querySelectorAll('[data-i18n]').forEach(function(el){
       var v = D[el.getAttribute('data-i18n')]; if (!v) return;
       if (el.querySelector('svg')){ var tn = [].filter.call(el.childNodes, function(n){ return n.nodeType === 3 && n.nodeValue.trim(); })[0]; if (tn) tn.nodeValue = v + ' '; }
@@ -925,8 +936,8 @@ details p{padding:0 0 18px;color:var(--ink-2)}
       var tn = [].filter.call(el.childNodes, function(n){ return n.nodeType === 3 && n.nodeValue.trim(); }).pop(); if (tn) tn.nodeValue = v;
     });
     if (D['meta.title']) document.title = D['meta.title'];
-    document.getElementById('mbFromLbl').textContent = T('from', 'From');
   }
+  if (LANG !== 'en') document.getElementById('mbFromLbl').textContent = T('from', 'From');
   var $ = function(id){ return document.getElementById(id); };
   var fmt = function(n){ return Math.round(n).toLocaleString('sv-SE').replace(/ /g,' '); };
 
@@ -1104,7 +1115,7 @@ details p{padding:0 0 18px;color:var(--ink-2)}
   $('calPrev').addEventListener('click', function(){ view.setMonth(view.getMonth() - 1); drawCal(); });
   $('calNext').addEventListener('click', function(){ view.setMonth(view.getMonth() + 1); drawCal(); });
   arr.addEventListener('change', function(){ var a = parse(arr.value); if (a){ view = new Date(a.getFullYear(), a.getMonth(), 1, 12); picking = 'arr'; } drawCal(); });
-  fetch('availability.json', {cache:'no-store'})
+  fetch('/availability.json', {cache:'no-store'})
     .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
     .then(function(j){
       (j.booked || []).forEach(function(rg){ var c = parse(rg[0]), e = parse(rg[1]); while (c < e){ booked[iso(c)] = true; c.setDate(c.getDate()+1); } });
