@@ -176,7 +176,7 @@
   "js.now_range": "Kommande 24 tim: {lo} till {hi}",
   "js.now_src": "Väderdata: {src}, uppdaterad {t}",
   "js.ex_lbl": "Exempel",
-  "js.ex_box": "{guests} · {nights} · max {sek} SEK (≈ {eur} €)",
+  "js.ex_box": "{guests} · {nights} · {sek} SEK (≈ {eur} €)",
   "js.hero_price": "Hela huset för upp till {g} gäster · från {p} SEK/natt · boka direkt med ägarna",
   "js.per_night": ", per natt",
   "js.price_for": "Priset gäller {n} gäster. Varje extra gäst, per natt",
@@ -319,5 +319,6 @@
   "js.wx.heavysnow": "Kraftigt snöfall",
   "js.wx.thunder": "Åska",
   "open-water": "Öppet vatten",
-  "on-the-ice": "På isen"
+  "on-the-ice": "På isen",
+  "js.sp_xmas": "Jul och nyår"
 }

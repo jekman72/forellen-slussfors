@@ -42,10 +42,15 @@ window.FORELLEN = {
   // Months are 1-12. Each extra guest above 2 adds listExtraGuest per night.
   listNightly: { 1:1150, 2:1150, 3:1150, 4:1100, 5:1100, 6:1150, 7:1150, 8:1150, 9:1100, 10:1100, 11:1100, 12:1100 },
   listExtraGuest: 100,
+  // Own list price for certain nights, first night to departure day. name = text key js.sp_<name>.
+  specialPrices: [{ name:'xmas', from:'2027-12-22', to:'2028-01-02', list:2000 }],
+  // Never bookable here, first night to first free day. Needed because the calendar
+  // feeds from Airbnb and Booking only reach about a year ahead.
+  closed: [['2027-12-01','2027-12-22'], ['2028-01-02','2030-01-01']],
   // Direct price is this much below the list price (0.05 = 5 %, 0 = same price).
   // The page rounds the result to the nearest 5 SEK.
   directDiscount: 0.10,
-  // Example box in the hero: highest price over the year for this stay, also shown in euro
+  // Example box in the hero: highest ordinary price (special prices not counted), also shown in euro
   example: { guests: 4, nights: 6 },
   eurRate: 11.2,   // SEK per EUR if the live rate (api.frankfurter.dev) cannot be fetched
   includedGuests: 2,
@@ -60,6 +65,8 @@ window.FORELLEN = {
   var r5 = function(x){ return Math.round(x * (1 - C.directDiscount) / 5) * 5; };
   C.nightly = {}; for (var m = 1; m <= 12; m++) C.nightly[m] = r5(C.listNightly[m]);
   C.extraGuest = r5(C.listExtraGuest);
+  C.specialPrices.forEach(function(x){ x.price = r5(x.list); });
+  C.priceOn = function(day, month){ var p = C.nightly[month]; C.specialPrices.forEach(function(x){ if (day >= x.from && day < x.to) p = x.price; }); return p; };
   C.stayDiscount = function(n){ var d = 0; C.stayDiscounts.forEach(function(s){ if (n >= s[0]) d = s[1]; }); return d; };
 })(window.FORELLEN);
 </script>
@@ -896,7 +903,7 @@ details p{padding:0 0 18px;color:var(--ink-2)}
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="/i18n/strings.js?v=5baf5c67"></script>
+<script src="/i18n/strings.js?v=a71ff4d1"></script>
 <script>
 (function(){
   var C = window.FORELLEN;
@@ -1009,7 +1016,7 @@ details p{padding:0 0 18px;color:var(--ink-2)}
     for (var em = 1; em <= 12; em++) sek = Math.max(sek, (C.nightly[em] + extra) * ex.nights);
     sek = Math.round(sek * (1 - C.stayDiscount(ex.nights)));
     function draw(rate){ var eur = Math.ceil(sek / rate / 10) * 10;
-      $('heroEx').innerHTML = '<small>' + T('ex_lbl', 'Example') + '</small><span>' + T('ex_box', '{guests} · {nights} · max {sek} SEK (≈ €{eur})', {guests:W('guest', ex.guests), nights:W('night', ex.nights), sek:fmt(sek), eur:fmt(eur)}).replace(/\(≈ ([^)]*)\)/, '<span style="white-space:nowrap">(≈ $1)</span>') + '</span>';
+      $('heroEx').innerHTML = '<small>' + T('ex_lbl', 'Example') + '</small><span>' + T('ex_box', '{guests} · {nights} · {sek} SEK (≈ €{eur})', {guests:W('guest', ex.guests), nights:W('night', ex.nights), sek:fmt(sek), eur:fmt(eur)}).replace(/\(≈ ([^)]*)\)/, '<span style="white-space:nowrap">(≈ $1)</span>') + '</span>';
       $('heroEx').hidden = false; }
     draw(C.eurRate);
     fetch('https://api.frankfurter.dev/v1/latest?from=EUR&to=SEK').then(function(r){ return r.json(); })
@@ -1026,6 +1033,9 @@ details p{padding:0 0 18px;color:var(--ink-2)}
   var pl = $('priceList'), html = '';
   Object.keys(groups).sort(function(a,b){return b-a;}).forEach(function(p){
     html += '<div class="pl"><span>' + ranges(groups[p]) + T('per_night', ', per night') + '</span><b>' + fmt(p) + ' SEK</b></div>'; });
+  C.specialPrices.forEach(function(x){ var o = {day:'numeric', month:'short', year:'numeric'}, f = function(v){ return new Date(v + 'T12:00').toLocaleDateString(LOC[LANG], o); };
+    if (new Date(x.to + 'T12:00') < new Date()) return;
+    html += '<div class="pl"><span>' + T('sp_' + x.name, 'Christmas &amp; New Year') + ', ' + f(x.from) + ' – ' + f(x.to) + T('per_night', ', per night') + '</span><b>' + fmt(x.price) + ' SEK</b></div>'; });
   html += '<div class="pl"><span>' + T('price_for', 'Price is for {n} guests. Each extra guest, per night', {n:C.includedGuests}) + '</span><b>+' + fmt(C.extraGuest) + ' SEK</b></div>';
   C.stayDiscounts.forEach(function(s){ html += '<div class="pl"><span>' + T('stay_n', 'Stay {n} or more', {n:W('night', s[0])}) + '</span><b>−' + Math.round(s[1]*100) + ' %</b></div>'; });
   html += '<div class="pl"><span>' + T('min_stay', 'Minimum stay') + '</span><b>' + W('night', C.minNights) + '</b></div>';
@@ -1060,7 +1070,7 @@ details p{padding:0 0 18px;color:var(--ink-2)}
     if (nights < C.minNights){ quote.innerHTML = '<span class="err">' + T('min_err', 'Minimum stay is {n}.', {n:W('night', C.minNights)}) + '</span>'; return; }
     if (rangeBlocked(a, d)){ quote.innerHTML = '<span class="err">' + T('blocked', 'Some of these nights are already booked. Please pick other dates.') + '</span>'; return; }
     var base = 0, cur = new Date(a);
-    for (var i = 0; i < nights; i++){ base += C.nightly[cur.getMonth()+1]; cur.setDate(cur.getDate()+1); }
+    for (var i = 0; i < nights; i++){ base += C.priceOn(iso(cur), cur.getMonth()+1); cur.setDate(cur.getDate()+1); }
     var extra = Math.max(0, guests - C.includedGuests) * C.extraGuest * nights;
     var disc = Math.round((base + extra) * C.stayDiscount(nights));
     var lin = linen.checked ? guests * C.linenPerPerson : 0;
@@ -1119,7 +1129,7 @@ details p{padding:0 0 18px;color:var(--ink-2)}
   fetch('/availability.json', {cache:'no-store'})
     .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
     .then(function(j){
-      (j.booked || []).forEach(function(rg){ var c = parse(rg[0]), e = parse(rg[1]); while (c < e){ booked[iso(c)] = true; c.setDate(c.getDate()+1); } });
+      (j.booked || []).concat(C.closed).forEach(function(rg){ var c = parse(rg[0]), e = parse(rg[1]); while (c < e){ booked[iso(c)] = true; c.setDate(c.getDate()+1); } });
       calLoaded = true;
       // Open the calendar on the first month that has a free stay of minNights
       if (!arr.value){
@@ -1133,7 +1143,8 @@ details p{padding:0 0 18px;color:var(--ink-2)}
       var up = j.updated ? new Date(j.updated) : null;
       $('calStatus').textContent = T('synced', 'Calendar updated') + (up && !isNaN(up) ? ', ' + up.toLocaleString(LOC[LANG], {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '') + '.';
       calc(); })
-    .catch(function(){ $('calStatus').textContent = T('cal_unavail', 'Live calendar unavailable. We confirm availability by email.'); drawCal(); });
+    .catch(function(){ C.closed.forEach(function(rg){ var c = parse(rg[0]), e = parse(rg[1]); while (c < e){ booked[iso(c)] = true; c.setDate(c.getDate()+1); } });
+      $('calStatus').textContent = T('cal_unavail', 'Live calendar unavailable. We confirm availability by email.'); drawCal(); });
   drawCal();
   setGuests(2);
 

@@ -284,7 +284,7 @@
  "smoker-freezer": "Rūkykla, šaldiklis ir džiovinimas",
  "smoker-freezer-p": "Mūrinę rūkyklą kieme galima naudoti laisvai, tik atsiveskite savo malkų. Laimikiui viduje yra šaldiklis, o žiemą žuvys puikiai išsilaiko lauke dėžėse, nes būna gerokai žemiau nulio. Atskiros džiovyklos nėra, tačiau plūdrumo kombinezonus ir kitą įrangą galima išdžiovinti prieškambaryje prie radiatorių ir vonios kambaryje.",
  "js.ex_lbl": "Pavyzdys",
- "js.ex_box": "{guests} · {nights} · daugiausia {sek} SEK (≈ {eur} €)",
+ "js.ex_box": "{guests} · {nights} · {sek} SEK (≈ {eur} €)",
  "js.sp.11.n": "Skansnässjön valčių nuleidimas",
  "js.sp.11.t": "",
  "js.sp.12.n": "Ankarsund valčių nuleidimas",
@@ -321,5 +321,6 @@
  "1000sek-year": "<b>1000</b><span>SEK · metai</span>",
  "buy-on-ifiske-3": "Pirkti iFiske",
  "open-water": "Atviras vanduo",
- "on-the-ice": "Ant ledo"
+ "on-the-ice": "Ant ledo",
+ "js.sp_xmas": "Kalėdos ir Naujieji metai"
 }

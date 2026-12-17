@@ -284,7 +284,7 @@
  "smoker-freezer": "Wędzarnia, zamrażarka i suszenie",
  "smoker-freezer-p": "Murowana wędzarnia na podwórzu jest do swobodnego użytku, wystarczy przywieźć własne drewno. Na połów jest zamrażarka w domu, a zimą ryby dobrze przechowują się na zewnątrz w skrzynkach, bo jest wyraźnie poniżej zera. Nie ma osobnej suszarni, ale kombinezony wypornościowe i inny sprzęt można wysuszyć w przedpokoju przy grzejnikach i w łazience.",
  "js.ex_lbl": "Przykład",
- "js.ex_box": "{guests} · {nights} · maks. {sek} SEK (≈ {eur} €)",
+ "js.ex_box": "{guests} · {nights} · {sek} SEK (≈ {eur} €)",
  "js.sp.11.n": "Slipowisko Skansnässjön",
  "js.sp.11.t": "",
  "js.sp.12.n": "Slipowisko Ankarsund",
@@ -321,5 +321,6 @@
  "1000sek-year": "<b>1000</b><span>SEK · rok</span>",
  "buy-on-ifiske-3": "Kup na iFiske",
  "open-water": "Otwarta woda",
- "on-the-ice": "Na lodzie"
+ "on-the-ice": "Na lodzie",
+ "js.sp_xmas": "Boże Narodzenie i Nowy Rok"
 }

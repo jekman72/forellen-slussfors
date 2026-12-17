@@ -282,7 +282,7 @@
  "smoker-freezer": "Kūpinātava, saldētava un žāvēšana",
  "smoker-freezer-p": "Mūrētā kūpinātava pagalmā ir brīvi lietojama, tikai ņemiet līdzi savu malku. Lomam iekštelpās ir saldētava, bet ziemā zivis labi saglabājas ārā kastēs, jo ir krietni zem nulles. Atsevišķas žāvētavas nav, taču peldošos kombinezonus un citu ekipējumu var izžāvēt priekšnamā pie radiatoriem un vannas istabā.",
  "js.ex_lbl": "Piemērs",
- "js.ex_box": "{guests} · {nights} · maks. {sek} SEK (≈ {eur} €)",
+ "js.ex_box": "{guests} · {nights} · {sek} SEK (≈ {eur} €)",
  "js.sp.11.n": "Skansnässjön laivu nolaišana",
  "js.sp.11.t": "",
  "js.sp.12.n": "Ankarsund laivu nolaišana",
@@ -319,5 +319,6 @@
  "1000sek-year": "<b>1000</b><span>SEK · gads</span>",
  "buy-on-ifiske-3": "Pirkt iFiske",
  "open-water": "Atklāts ūdens",
- "on-the-ice": "Uz ledus"
+ "on-the-ice": "Uz ledus",
+ "js.sp_xmas": "Ziemassvētki un Jaunais gads"
 }
