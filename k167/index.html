@@ -61,6 +61,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:7.6rem;line-height:1;lette
 .panel.fade{opacity:0}
 .panel h2{font-family:var(--serif);font-weight:500;font-size:2.9rem;margin-bottom:1.1rem}
 .panel ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.6rem}
+.panel h2 small{font:400 1.2rem -apple-system,system-ui,sans-serif;color:var(--ink-3);margin-left:1rem}
 .panel li{font-size:1.55rem;line-height:1.38;color:var(--ink-2);padding-left:1.5rem;position:relative}
 .panel li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
 .panel li b{color:var(--ink);font-weight:600}
@@ -142,10 +143,31 @@ const SEC={"sv":[["Vid ankomst",["<b>Slå på vattnet</b> med röda huvudbrytare
 const T={"sv":{"loc":"sv-SE","other":"English","kicker":"Välkommen till","sub":"Känn er som hemma! Huset är rök- och djurfritt.","net":"Nätverk","pw":"Lösenord","scan":"Wi-Fi · skanna för att ansluta","off":"Fråga värden om lösenordet till Wi-Fi.","gl":"Gästguide","gt":"Våra bästa tips, i mobilen","gs":"Natur, utflykter och mat i närheten","wind":"Vind","aur":"Norrsken i kväll","lv":["Liten chans","Viss chans","God chans","Mycket god chans"],"cl":"moln","snow":"cm snö"},"en":{"loc":"en-GB","other":"Svenska","kicker":"Welcome to","sub":"Please make yourself at home! The house is smoke and animal free.","net":"Network","pw":"Password","scan":"Wi-Fi · scan to connect","off":"Please message your host for the Wi-Fi password.","gl":"Guest guide","gt":"Our best local tips, on your phone","gs":"Nature, day trips and food nearby","wind":"Wind","aur":"Northern lights tonight","lv":["Low chance","Some chance","Good chance","Very good chance"],"cl":"clouds","snow":"cm snow"}};
 const WMO={"0":["Klart","Clear"],"1":["Mest klart","Mostly clear"],"2":["Halvklart","Partly cloudy"],"3":["Mulet","Overcast"],"45":["Dimma","Fog"],"48":["Rimfrost och dimma","Freezing fog"],"51":["Duggregn","Drizzle"],"53":["Duggregn","Drizzle"],"55":["Duggregn","Drizzle"],"56":["Underkylt duggregn","Freezing drizzle"],"57":["Underkylt duggregn","Freezing drizzle"],"61":["Lätt regn","Light rain"],"63":["Regn","Rain"],"65":["Kraftigt regn","Heavy rain"],"66":["Underkylt regn","Freezing rain"],"67":["Underkylt regn","Freezing rain"],"71":["Lätt snöfall","Light snow"],"73":["Snöfall","Snow"],"75":["Kraftigt snöfall","Heavy snow"],"77":["Snökorn","Snow grains"],"80":["Regnskurar","Rain showers"],"81":["Regnskurar","Rain showers"],"82":["Kraftiga skurar","Heavy showers"],"85":["Snöbyar","Snow showers"],"86":["Kraftiga snöbyar","Heavy snow showers"],"95":["Åska","Thunderstorm"],"96":["Åska med hagel","Thunderstorm, hail"],"99":["Åska med hagel","Thunderstorm, hail"]};
 let lang="sv";
+/* ---- the ski slope: ski.json is made from the timetable at kabdalis.com (hamta_skidbacke.py) ---- */
+const SKI={sv:{h:"Skidbacken <small>tider från kabdalis.com, kan ändras</small>",tab:"Skidbacken",td:"I dag",tm:"I morgon",lifts:"liftar",eve:"kvällsåkning",noch:"stolliften stängd",shut:"liftarna stängda",next:"öppnar",
+  fix:["<b>Backarna</b> 700–1 500 m långa, 210 m fallhöjd. Barnliften är gratis","<b>Längdspår</b> 10 km, startar 100 m till höger om stolliften","<b>Mat</b> Gamla Krogen har afterski, Kårleone vedugnsbakad pizza","<b>Pulkbacke</b> vid barnbacken, intill Emils lada"]},
+ en:{h:"Ski slope <small>times from kabdalis.com, may change</small>",tab:"Ski slope",td:"Today",tm:"Tomorrow",lifts:"lifts",eve:"night skiing",noch:"chairlift closed",shut:"lifts closed",next:"open again",
+  fix:["<b>Slopes</b> 700–1,500 m long, 210 m drop. The children's lift is free","<b>Cross-country</b> 10 km track, starts 100 m to the right of the chairlift","<b>Food</b> Gamla Krogen has après-ski, Kårleone wood-fired pizza","<b>Sledging hill</b> by the children's slope, next to Emils lada"]}};
+for(const l of["sv","en"])SEC[l].splice(1,0,[SKI[l].tab,SKI[l].fix,SKI[l].h]);
+let ski=null;try{ski=JSON.parse(localStorage.getItem("k167ski"))}catch(e){}
+async function loadSki(){try{const j=await get("ski.json?t="+Date.now());if(j.dagar){ski=j;localStorage.setItem("k167ski",JSON.stringify(j))}}catch(e){}drawSki()}
+function drawSki(at){
+  const p=n=>n.replace(/^0/,"").replace(":00",""),now=at||new Date().toLocaleString("sv-SE",{timeZone:TZ}).slice(0,16),d0=now.slice(0,10),
+   add=(d,n)=>new Date(Date.parse(d+"T12:00Z")+n*864e5).toISOString().slice(0,10),D=(ski&&ski.dagar)||[],on=d=>D.find(x=>x.f<=d&&d<=x.t);
+  for(const l of["sv","en"]){const t=SKI[l],o=[],
+    wd=d=>d===d0?t.td:d===add(d0,1)?t.tm:new Date(d+"T12:00Z").toLocaleDateString(T[l].loc,{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}).replace(/\.$/,"").replace(/^./,c=>c.toUpperCase());
+    for(const d of[d0,add(d0,1)]){const x=on(d);if(!x)continue;let m;
+      if(x.dag||x.kv)m=[x.dag&&`${t.lifts} ${p(x.dag[0])}–${p(x.dag[1])}`+(x.stol?"":`, ${t.noch}`),x.kv&&`${t.eve} ${p(x.kv[0])}–${p(x.kv[1])}`].filter(Boolean).join(" · ");
+      else{const n=D.find(y=>y.f>d&&(y.dag||y.kv));if(o.length&&o[0].includes(t.shut))continue;m=t.shut+(n&&n.f!==add(d0,1)?`, ${t.next} ${l==="sv"?wd(n.f).toLowerCase():wd(n.f)}`:"")}
+      o.push(`<b>${wd(d)}</b> ${m}`)}
+    D.flatMap(x=>x.ev.map(e=>[x.f,...e])).filter(e=>`${e[0]} ${e[2]<e[1]?"23:59":e[2]}`>now&&e[0]<=add(d0,7)).slice(0,2)
+      .forEach(e=>o.push(`<b>${wd(e[0])} ${e[1]}</b> ${e[l==="sv"?3:4]}`));
+    SEC[l][1][1]=[...o,...t.fix].slice(0,Math.max(6,o.length))}
+  if(!at&&idx===1&&$("panel").innerHTML)$("panel").innerHTML=body(SEC[lang][1])}
 const TZ="Europe/Stockholm",$=i=>document.getElementById(i);
 
 /* ---- size after the height that is really visible: vh is too tall in Safari on iPad ---- */
-const body=([h,l])=>`<h2>${h}</h2><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const body=([h,l,long])=>`<h2>${long||h}</h2><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 function fit(){const w=innerWidth,h=innerHeight,e=document.documentElement;
   const pr=$("probe"),pm=()=>{pr.style.width=$("panel").offsetWidth+"px";$("panel").style.minHeight=Math.max(...["sv","en"].flatMap(l=>SEC[l].map(x=>{pr.innerHTML=body(x);return pr.offsetHeight})))+"px"};
   let f=h>w?Math.min(w*.01333,h*.0088):Math.min(w*.01,h*.01333);e.style.fontSize=f+"px";pm();
@@ -239,7 +261,7 @@ let sh=0;setInterval(()=>{sh=(sh+1)%4;const o=[[0,0],[5,3],[-4,5],[3,-4]][sh];$(
 // new version every 6 h, only when the site answers and nobody is typing
 setInterval(async()=>{if(!$("setup").hidden)return;try{const r=await fetch("./?v="+Date.now(),{cache:"no-store"});if(r.ok&&(await r.text()).includes("Kåbdalis 167</title>"))location.reload()}catch(e){}},216e5);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-setLang("sv");show(0);fit();loadWeather();keepAwake();
+setLang("sv");show(0);drawSki();fit();loadSki().then(fit);setInterval(loadSki,36e5*3);setInterval(()=>drawSki(),3e5);loadWeather();keepAwake();
 </script>
 <script async crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onload="allQr()"></script>
 </body>
