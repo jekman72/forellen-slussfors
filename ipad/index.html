@@ -11,12 +11,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Welcome">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="manifest" href="manifest.webmanifest">
 <title>Welcome to Slussfors</title>
 <!--
   Welcome screen for an iPad in the house (English only).
   This page is public: no key codes, no guest names, no Wi-Fi password.
-  Wi-Fi is typed in once on the iPad: hold the name at the top left for 3 seconds.
+  Wi-Fi comes from the part of the address after "#", which browsers never send to the site,
+  or is typed in on the iPad: hold the name at the top left for 3 seconds.
+  No manifest link: the home screen icon must keep the whole address.
 -->
 <style>
 :root{--ink:#f4f1ea;--ink-2:rgba(244,241,234,.78);--ink-3:rgba(244,241,234,.55);
@@ -197,6 +198,9 @@ setInterval(loadWeather,18e5);window.addEventListener("online",loadWeather);
 /* ---- Wi-Fi, stored only on this iPad ---- */
 const esc=s=>s.replace(/([\\;,:"])/g,"\\$1");
 function qr(id,t){if(typeof qrcode==="undefined")return;const q=qrcode(0,"M");q.addData(t);q.make();$(id).innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
+try{const h=location.hash;if(h.startsWith("#w=")&&localStorage.getItem("wifiFrom")!==h){  // a later change by hand wins
+  const w=JSON.parse(decodeURIComponent(escape(atob(h.slice(3).replace(/-/g,"+").replace(/_/g,"/")))));
+  if(w.s&&w.p){localStorage.setItem("wifi",JSON.stringify({s:w.s,p:w.p}));localStorage.setItem("wifiFrom",h)}}}catch(e){}
 function wifi(){let w=null;try{w=JSON.parse(localStorage.getItem("wifi"))}catch(e){}
   const on=!!(w&&w.s);$("wifiOn").hidden=!on;$("wifiOff").hidden=on;$("wl").textContent=on?"Wi-Fi · scan to connect":"Wi-Fi";if(!on)return;
   $("ssid").textContent=w.s;$("pw").textContent=w.p;qr("qrWifi",`WIFI:T:WPA;S:${esc(w.s)};P:${esc(w.p)};;`)}
