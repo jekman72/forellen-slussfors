@@ -145,9 +145,9 @@ const WMO={"0":["Klart","Clear"],"1":["Mest klart","Mostly clear"],"2":["Halvkla
 let lang="sv";
 /* ---- the ski slope: ski.json is made from the timetable at kabdalis.com (hamta_skidbacke.py) ---- */
 const SKI={sv:{h:"Skidbacken <small>tider från kabdalis.com, kan ändras</small>",tab:"Skidbacken",td:"I dag",tm:"I morgon",lifts:"liftar",eve:"kvällsåkning",noch:"stolliften stängd",shut:"liftarna stängda",next:"öppnar",
-  fix:["<b>Backarna</b> 700–1 500 m långa, 210 m fallhöjd. Barnliften är gratis","<b>Längdspår</b> 10 km, startar 100 m till höger om stolliften","<b>Mat</b> Gamla Krogen har afterski, Kårleone vedugnsbakad pizza","<b>Pulkbacke</b> vid barnbacken, intill Emils lada"]},
+  fix:["<b>Backarna</b> 210 m fallhöjd. Barnliften är gratis","<b>Längdspår</b> 10 km, startar 100 m till höger om stolliften","<b>Mat</b> Gamla Krogen har afterski, Kårleone vedugnsbakad pizza","<b>Pulkbacke</b> vid barnbacken, intill Emils lada"]},
  en:{h:"Ski slope <small>times from kabdalis.com, may change</small>",tab:"Ski slope",td:"Today",tm:"Tomorrow",lifts:"lifts",eve:"night skiing",noch:"chairlift closed",shut:"lifts closed",next:"open again",
-  fix:["<b>Slopes</b> 700–1,500 m long, 210 m drop. The children's lift is free","<b>Cross-country</b> 10 km track, starts 100 m to the right of the chairlift","<b>Food</b> Gamla Krogen has après-ski, Kårleone wood-fired pizza","<b>Sledging hill</b> by the children's slope, next to Emils lada"]}};
+  fix:["<b>Slopes</b> 210 m drop. The children's lift is free","<b>Cross-country</b> 10 km track, starts 100 m to the right of the chairlift","<b>Food</b> Gamla Krogen has après-ski, Kårleone wood-fired pizza","<b>Sledging hill</b> by the children's slope, next to Emils lada"]}};
 for(const l of["sv","en"])SEC[l].splice(1,0,[SKI[l].tab,SKI[l].fix,SKI[l].h]);
 let ski=null;try{ski=JSON.parse(localStorage.getItem("k167ski"))}catch(e){}
 async function loadSki(){try{const j=await get("ski.json?t="+Date.now());if(j.dagar){ski=j;localStorage.setItem("k167ski",JSON.stringify(j))}}catch(e){}drawSki()}
