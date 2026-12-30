@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="sv" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="K167">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Välkommen till Kåbdalis 167</title>
+<!--
+  Welcome screen for an iPad in Kåbdalis 167 (Swedish and English, copied from the TV page).
+  This page is public: no key codes, no guest names, no Wi-Fi password.
+  Wi-Fi comes from the part of the address after "#", which browsers never send to the site,
+  or is typed in on the iPad: hold the name at the top left for 3 seconds.
+  No manifest link: the home screen icon must keep the whole address.
+-->
+<style>
+:root{--ink:#f4f1ea;--ink-2:rgba(244,241,234,.78);--ink-3:rgba(244,241,234,.55);
+  --card:rgba(12,16,24,.62);--line:rgba(255,255,255,.12);--accent:#9fe3c4;
+  --serif:"Iowan Old Style","Palatino Nova",Palatino,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:min(1vw,1.333vh);background:#05070c;-webkit-text-size-adjust:none}
+body{position:fixed;inset:0;overflow:hidden;background:#05070c;color:var(--ink);font-family:-apple-system,system-ui,sans-serif;touch-action:manipulation}
+.bg,.bg svg,.shade{position:fixed;inset:0;width:100%;height:100%}
+.shade{background:linear-gradient(90deg,rgba(3,5,10,.72),rgba(3,5,10,.3) 60%,rgba(3,5,10,.4)),linear-gradient(0deg,rgba(3,5,10,.75),rgba(3,5,10,0) 55%)}
+.stage{position:fixed;inset:0;padding:3.6rem 3.6rem 3.4rem;display:grid;gap:2rem 3.2rem;
+  grid-template-columns:1fr 29rem;grid-template-rows:auto 1fr auto;transition:transform 2s ease}
+.brand{font-size:1.25rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2);font-weight:500;align-self:center;padding:1rem 1rem 1rem 0}
+.clock{display:flex;align-items:center;justify-content:flex-end;gap:1.4rem;white-space:nowrap}
+.clock .date{font-size:1.4rem;color:var(--ink-2)}
+.clock .time{font-size:3.8rem;font-weight:300;font-variant-numeric:tabular-nums}
+.welcome{grid-column:1;align-self:start;padding-top:1.5rem}
+.kicker{font-family:var(--serif);font-style:italic;font-size:2.8rem;color:var(--accent)}
+h1{font-family:var(--serif);font-weight:500;font-size:7.6rem;line-height:1;letter-spacing:-.02em}
+.sub{font-size:1.75rem;color:var(--ink-2);margin-top:1.1rem;font-weight:300;line-height:1.4}
+.weather{display:flex;gap:2.2rem;margin-top:2rem;align-items:center}
+.weather .t{font-size:4.4rem;font-weight:300;line-height:1}
+.weather .w{font-size:1.4rem;color:var(--ink-2);line-height:1.5}
+.weather b{color:var(--ink);font-weight:500}
+.weather .aur{border-left:1px solid var(--line);padding-left:2.2rem}
+.days{display:grid;grid-template-columns:repeat(5,1fr);margin-top:1.8rem;max-width:62rem;background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1.1rem 0}
+.days>div{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:.9rem;padding:0 .6rem;border-left:1px solid var(--line)}
+.days>div:first-child{border-left:0}
+.days .d{grid-column:1/3;text-align:center;font-size:1.2rem;color:var(--ink-2);font-weight:500;margin-bottom:.4rem}
+.days svg{width:3.2rem;height:3.2rem}
+.days .hi{font-size:1.6rem;font-weight:600;line-height:1.2}
+.days .lo{font-size:1.25rem;color:var(--ink-3);line-height:1.2}
+.days .p{grid-column:1/3;text-align:center;font-size:1.1rem;color:var(--ink-3);margin-top:.35rem;min-height:1.35em}
+.info{grid-column:1;grid-row:3;align-self:end}
+.tabs{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:1.8rem}
+.tab{font:500 1.3rem/1 -apple-system,system-ui,sans-serif;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:99rem;padding:1.15rem 1.5rem}
+.tab.on{color:#07130e;background:var(--accent);border-color:var(--accent)}
+.tabs{gap:.6rem}.tab{font-size:1.18rem;padding:1.1rem 1.02rem}
+.panel{min-height:21rem;transition:opacity .35s}
+.panel.fade{opacity:0}
+.panel h2{font-family:var(--serif);font-weight:500;font-size:2.9rem;margin-bottom:1.1rem}
+.panel ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.6rem}
+.panel li{font-size:1.55rem;line-height:1.38;color:var(--ink-2);padding-left:1.5rem;position:relative}
+.panel li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
+.panel li b{color:var(--ink);font-weight:600}
+.side{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:1.6rem;justify-content:flex-end}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1.8rem}
+.lbl{font-size:1.1rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1.2rem}
+.row{display:flex;gap:1.5rem;align-items:center}
+.row>.grow{flex:1;min-width:0}
+.qr{background:#fff;border-radius:.8rem;padding:.7rem;flex:none;width:11rem;height:11rem}
+.qr svg{display:block;width:100%;height:100%}
+.k{font-size:1.1rem;color:var(--ink-3)}
+.v{font-size:1.5rem;font-weight:600;margin:.1rem 0 .8rem;overflow-wrap:anywhere}
+.v.mono{font-family:ui-monospace,Menlo,monospace}
+.hint{font-size:1.15rem;color:var(--ink-3);line-height:1.4}
+.gtxt{font-family:var(--serif);font-size:1.75rem;line-height:1.2}
+#wifiOn{flex-direction:column-reverse;align-items:stretch;gap:1.5rem}
+#qrWifi{width:21rem;height:21rem;align-self:center}
+#wifiOn .pair{display:flex;justify-content:space-between;gap:1rem}
+#wifiOn .v{margin-bottom:0}
+.lang{font:600 1.2rem/1 -apple-system,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99rem;padding:1rem 1.4rem}
+#probe{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;min-height:0}
+.dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.5s}
+.night .dim{opacity:.72}
+form{position:fixed;inset:0;margin:auto;width:46rem;height:max-content;background:#10151f;border:1px solid var(--line);border-radius:1.5rem;padding:2.4rem;font-size:1.5rem;z-index:5;top:6rem;bottom:auto}
+form h3{font-size:1.9rem;margin-bottom:1.4rem}
+form input{display:block;width:100%;font-size:max(16px,1.6rem);padding:1rem;margin:.4rem 0 1.4rem;border-radius:.8rem;border:1px solid var(--line);background:#05070c;color:var(--ink);-webkit-user-select:text;user-select:text}
+form button{font-size:1.5rem;padding:1rem 2rem;border-radius:.8rem;border:0;margin-right:1rem;background:var(--accent);color:#07130e}
+form button[type=button]{background:#2a3140;color:var(--ink)}
+@media (orientation:portrait){
+  html{font-size:min(1.333vw,.88vh)}
+  .stage{grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto}
+  .welcome,.info,.side{grid-column:1/3}
+  .info{grid-row:3;align-self:end}
+  .side{grid-row:4;display:grid;grid-template-columns:1fr 1fr}
+  .side .row{flex-direction:column-reverse;align-items:stretch;gap:1.4rem}
+  .side .qr{width:18rem;height:18rem;align-self:center}
+  .panel{min-height:20.6rem}
+}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div><div class="shade"></div>
+<main class="stage" id="stage">
+  <div class="brand" id="brand">Kåbdalis · Lappland</div>
+  <div class="clock"><button class="lang" id="lang"></button><span class="date" id="date"></span><span class="time" id="time"></span></div>
+  <section class="welcome">
+    <div class="kicker" id="kicker"></div>
+    <h1>Kåbdalis 167</h1>
+    <p class="sub" id="sub"></p>
+    <div class="weather" id="weather" hidden>
+      <div class="t" id="wt"></div><div class="w" id="wd"></div><div class="w aur" id="aur" hidden></div>
+    </div>
+    <div class="days" id="days" hidden></div>
+  </section>
+  <section class="info"><div class="tabs" id="tabs"></div><div class="panel" id="panel"></div><div class="panel" id="probe"></div></section>
+  <aside class="side">
+    <div class="card"><div class="lbl" id="wl">Wi-Fi</div>
+      <div class="row" id="wifiOn" hidden>
+        <div class="grow"><div class="pair"><div><div class="k" id="kN"></div><div class="v" id="ssid"></div></div><div><div class="k" id="kP"></div><div class="v mono" id="pw"></div></div></div></div>
+        <div class="qr" id="qrWifi"></div>
+      </div>
+      <div class="hint" id="wifiOff"></div>
+    </div>
+    <div class="card"><div class="lbl" id="gl"></div>
+      <div class="row"><div class="grow"><div class="gtxt" id="gt"></div><div class="hint" id="gs" style="margin-top:.8rem"></div></div>
+      <div class="qr" id="qrGuide"></div></div>
+    </div>
+  </aside>
+</main>
+<div class="dim"></div>
+<form id="setup" hidden autocomplete="off">
+  <h3>Wi-Fi shown to guests (saved on this iPad only)</h3>
+  <label>Network<input id="fS" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+  <label>Password<input id="fP" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+  <button type="submit">Save</button><button type="button" id="fC">Cancel</button>
+</form>
+<script>
+const SEC={"sv":[["Vid ankomst",["<b>Slå på vattnet</b> med röda huvudbrytaren i källaren (lappen ”Påslag vatten”)","<b>Värmen</b> sköter sig själv, rör inte värmepumpen. Elementen går att justera","<b>Utcheckning</b> senast 12:00","<b>Sovrummet vid köket</b> är ägarnas och är låst"]],["Innan ni åker",["<b>Stäng av vattnet</b> på röda huvudbrytaren i källaren","<b>Tvätt</b> i tvättkorgen i badrummet","<b>Sopor</b> i det stora gröna kärlet vid E45:an","<b>Återvinning</b> vid vägen mot skidbacken, före järnvägen (Kåbdalis 222)","<b>Lås ytterdörren</b>","<b>Nyckeln</b> tillbaka i nyckelfacket, lås facket"]],["TV & streaming",["<b>Netflix, SVT Play m.fl.</b> casta från mobilen till Chromecasten (Source → HDMI-side)","<b>PS5</b> Source → HDMI","<b>Ljudlimpan</b> ska stå på AUX","<b>Övervåningen</b> har Apple TV och Wii"]],["Bra att veta",["<b>Bastu</b> basta gärna! Ved köps i butiken i Kåbdalis","<b>Tvättmaskin</b> slå på ström och vatten på väggen bakom, och av efteråt","<b>Diskmedel</b> i skåpet under diskbänken","<b>Glödlampor och säkringar</b> i skåpet ovanför städskåpet","<b>Sängkläder och handdukar</b> (om hyrda) i vita skåpet i vardagsrummet"]],["Snö & vinter",["<b>Traktor</b> plogar fram till huset vid behov, allmänna vägar går först","<b>Skyfflar</b> finns om ni inte vill vänta på traktorn","<b>Halt?</b> Grus finns ofta vid gamla skolan, över stora vägen","<b>Mycket snö?</b> Parkera vid gamla skolan","<b>Varning för snöras</b> från taket, särskilt mars–april"]],["Kontakt & säkerhet",["<b>Värdarna</b> nås via meddelande i Airbnb eller Booking","<b>Nödnummer</b> 112 · <b>Polis</b> 114 14","<b>Sjukvårdsrådgivning</b> 1177","<b>Brandsläckare</b> i hallen · <b>förbandslåda</b> i badrummet","<b>Brandstege</b> i stora sovrummet · 3 brandlarm"]]],"en":[["On arrival",["<b>Turn on the water</b> with the red main switch in the basement (note “Påslag vatten”)","<b>Heating</b> runs by itself, please leave the heat pump alone. Radiators can be adjusted","<b>Check-out</b> by 12 noon","<b>The bedroom by the kitchen</b> belongs to the owners and is locked"]],["Before you leave",["<b>Turn off the water</b> on the red main switch in the basement","<b>Used linen</b> in the laundry bag in the bathroom","<b>Rubbish</b> in the large green bin by the E45","<b>Recycling</b> on the road to the ski slopes, before the railway (Kåbdalis 222)","<b>Lock the front door</b>","<b>Key</b> back in the key box, lock the box"]],["TV & streaming",["<b>Netflix, SVT Play etc.</b> cast from your phone to the Chromecast (Source → HDMI-side)","<b>PS5</b> Source → HDMI","<b>Soundbar</b> must be set to AUX","<b>Upstairs</b> has Apple TV and a Wii"]],["Good to know",["<b>Sauna</b> enjoy! Firewood is sold in the village store","<b>Washing machine</b> turn on power and water on the wall behind it, and off afterwards","<b>Dishwasher tablets</b> in the cabinet under the sink","<b>Light bulbs and fuses</b> in the cabinet above the cleaning cupboard","<b>Linen and towels</b> (if rented) in the white cabinet in the living room"]],["Snow & winter",["<b>A tractor</b> clears the drive when needed, public roads come first","<b>Shovels</b> are there if you cannot wait for the tractor","<b>Slippery?</b> Gravel is usually found at the old school across the main road","<b>Heavy snow?</b> Park at the old school","<b>Beware of snow</b> sliding off the roof, especially March–April"]],["Contact & safety",["<b>Your hosts</b> can be reached by message in Airbnb or Booking","<b>Emergency</b> 112 · <b>Police</b> 114 14","<b>Medical advice</b> 1177","<b>Fire extinguisher</b> in the hall · <b>first aid kit</b> in the bathroom","<b>Escape ladder</b> in the large bedroom · 3 smoke alarms"]]]};
+const T={"sv":{"loc":"sv-SE","other":"English","kicker":"Välkommen till","sub":"Känn er som hemma! Huset är rök- och djurfritt.","net":"Nätverk","pw":"Lösenord","scan":"Wi-Fi · skanna för att ansluta","off":"Fråga värden om lösenordet till Wi-Fi.","gl":"Gästguide","gt":"Våra bästa tips, i mobilen","gs":"Natur, utflykter och mat i närheten","wind":"Vind","aur":"Norrsken i kväll","lv":["Liten chans","Viss chans","God chans","Mycket god chans"],"cl":"moln","snow":"cm snö"},"en":{"loc":"en-GB","other":"Svenska","kicker":"Welcome to","sub":"Please make yourself at home! The house is smoke and animal free.","net":"Network","pw":"Password","scan":"Wi-Fi · scan to connect","off":"Please message your host for the Wi-Fi password.","gl":"Guest guide","gt":"Our best local tips, on your phone","gs":"Nature, day trips and food nearby","wind":"Wind","aur":"Northern lights tonight","lv":["Low chance","Some chance","Good chance","Very good chance"],"cl":"clouds","snow":"cm snow"}};
+const WMO={"0":["Klart","Clear"],"1":["Mest klart","Mostly clear"],"2":["Halvklart","Partly cloudy"],"3":["Mulet","Overcast"],"45":["Dimma","Fog"],"48":["Rimfrost och dimma","Freezing fog"],"51":["Duggregn","Drizzle"],"53":["Duggregn","Drizzle"],"55":["Duggregn","Drizzle"],"56":["Underkylt duggregn","Freezing drizzle"],"57":["Underkylt duggregn","Freezing drizzle"],"61":["Lätt regn","Light rain"],"63":["Regn","Rain"],"65":["Kraftigt regn","Heavy rain"],"66":["Underkylt regn","Freezing rain"],"67":["Underkylt regn","Freezing rain"],"71":["Lätt snöfall","Light snow"],"73":["Snöfall","Snow"],"75":["Kraftigt snöfall","Heavy snow"],"77":["Snökorn","Snow grains"],"80":["Regnskurar","Rain showers"],"81":["Regnskurar","Rain showers"],"82":["Kraftiga skurar","Heavy showers"],"85":["Snöbyar","Snow showers"],"86":["Kraftiga snöbyar","Heavy snow showers"],"95":["Åska","Thunderstorm"],"96":["Åska med hagel","Thunderstorm, hail"],"99":["Åska med hagel","Thunderstorm, hail"]};
+let lang="sv";
+const TZ="Europe/Stockholm",$=i=>document.getElementById(i);
+
+/* ---- size after the height that is really visible: vh is too tall in Safari on iPad ---- */
+const body=([h,l])=>`<h2>${h}</h2><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+function fit(){const w=innerWidth,h=innerHeight,e=document.documentElement;
+  const pr=$("probe"),pm=()=>{pr.style.width=$("panel").offsetWidth+"px";$("panel").style.minHeight=Math.max(...["sv","en"].flatMap(l=>SEC[l].map(x=>{pr.innerHTML=body(x);return pr.offsetHeight})))+"px"};
+  let f=h>w?Math.min(w*.01333,h*.0088):Math.min(w*.01,h*.01333);e.style.fontSize=f+"px";pm();
+  const low=()=>Math.max(...[".side",".info"].map(q=>{const x=document.querySelector(q);return x.offsetTop+x.offsetHeight}));
+  for(let i=0;i<15&&low()>h-f;i++){f*=.98;e.style.fontSize=f+"px";pm()}}
+["resize","orientationchange","pageshow"].forEach(e=>addEventListener(e,()=>{fit();setTimeout(fit,400)}));
+
+/* ---- sections: change by themselves, or tap ---- */
+let idx=0,holdUntil=0;
+function setLang(l){lang=l;const t=T[l];document.documentElement.lang=l;document.title=t.kicker+" Kåbdalis 167";
+  for(const[i,x]of[["kicker",t.kicker],["sub",t.sub],["lang",t.other],["kN",t.net],["kP",t.pw],["wifiOff",t.off],["gl",t.gl],["gt",t.gt],["gs",t.gs]])$(i).textContent=x;
+  $("tabs").innerHTML=SEC[l].map((s,i)=>`<button class="tab" data-i="${i}">${s[0]}</button>`).join("");tick();wifi();drawWeather()}
+function show(i){idx=i;[...$("tabs").children].forEach((t,n)=>t.classList.toggle("on",n===i));
+  const p=$("panel");p.classList.add("fade");
+  setTimeout(()=>{p.innerHTML=body(SEC[lang][idx]);p.classList.remove("fade")},300)}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){holdUntil=Date.now()+60000;show(+b.dataset.i)}});
+$("lang").addEventListener("click",()=>{holdUntil=Date.now()+60000;setLang(lang==="sv"?"en":"sv");show(idx)});
+// every second round in English, like on the TV
+function next(){if(idx+1<SEC[lang].length)return show(idx+1);setLang(lang==="sv"?"en":"sv");show(0)}
+setInterval(()=>{if(Date.now()>holdUntil)next()},15000);
+
+/* ---- clock, dimmed 23-06; a tap lights it up for a minute ---- */
+let awakeUntil=0;
+function tick(){const d=new Date();
+  $("time").textContent=d.toLocaleTimeString(T[lang].loc,{hour:"2-digit",minute:"2-digit",timeZone:TZ});
+  const ds=d.toLocaleDateString(T[lang].loc,{weekday:"long",day:"numeric",month:"long",timeZone:TZ});$("date").textContent=ds[0].toUpperCase()+ds.slice(1);
+  const h=+d.toLocaleString("en-GB",{hour:"2-digit",hour12:false,timeZone:TZ});
+  document.body.classList.toggle("night",(h>=23||h<6)&&Date.now()>awakeUntil)}
+document.addEventListener("pointerdown",()=>{awakeUntil=Date.now()+60000;tick();keepAwake()});
+setInterval(tick,5000);
+
+/* ---- weather: keeps the last reading for 3 h without internet ---- */
+let wx=null,kp=null,wxAt=0;
+const get=u=>{const c=new AbortController();setTimeout(()=>c.abort(),15000);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()})};
+async function loadWeather(){
+  try{wx=await get("https://api.open-meteo.com/v1/forecast?latitude=66.15&longitude=19.98&current=temperature_2m,weather_code,wind_speed_10m,cloud_cover&hourly=cloud_cover&forecast_hours=12&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum&forecast_days=6&wind_speed_unit=ms&timezone=auto");wxAt=Date.now()}catch(e){}
+  try{const j=await get("https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"),now=Date.now();
+    const r=(Array.isArray(j[0])?j.slice(1).map(a=>({t:a[0],kp:+a[1]})):j.map(o=>({t:o.time_tag,kp:+o.kp}))).filter(o=>{const t=Date.parse(o.t.replace(" ","T")+"Z");return t>=now-108e5&&t<=now+432e5});
+    kp=r.length?Math.max(...r.map(o=>o.kp)):null}catch(e){kp=null}
+  drawWeather()}
+/* the next five days; kept for a day without internet */
+const CL='<path d="M9 23h14a5 5 0 0 0 .6-9.96A7.5 7.5 0 0 0 9.2 12.6 5.3 5.3 0 0 0 9 23z" fill="#c9cfda"/>',CU='<g transform="translate(0,-4)">'+CL+'</g>',
+ SUN=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3c66b"/><g stroke="#f3c66b" stroke-width="1.8" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,c=Math.cos(a),n=Math.sin(a);return `<path d="M${(x+c*(r+2.4)).toFixed(1)} ${(y+n*(r+2.4)).toFixed(1)}L${(x+c*(r+5)).toFixed(1)} ${(y+n*(r+5)).toFixed(1)}"/>`}).join("")}</g>`,
+ DR=c=>`<g stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M11 23l-1.5 4M17 23l-1.5 4M23 23l-1.5 4"/></g>`,SN='<g fill="#fff"><circle cx="10" cy="24" r="1.5"/><circle cx="16" cy="27.5" r="1.5"/><circle cx="22" cy="24" r="1.5"/></g>';
+function icon(c){const b=c<=1?SUN(16,16,6):c===2?SUN(11,11,4.5)+CL:c===3?CL:c<50?CL+'<path d="M8 27h16" stroke="#c9cfda" stroke-width="2" stroke-linecap="round"/>':c>=95?CU+'<path d="M17 20l-4 5h4l-2 5" fill="none" stroke="#f3c66b" stroke-width="2" stroke-linejoin="round"/>':c>=71&&c<=77||c===85||c===86?CU+SN:CU+DR("#8cc4f0");
+  return `<svg viewBox="0 0 32 32" aria-hidden="true">${b}</svg>`}
+const deg=v=>String(Math.round(v)).replace("-","\u2212")+"°";
+function drawDays(){const d=wx&&wx.daily,today=new Date().toLocaleDateString("sv-SE",{timeZone:TZ});
+  const n=d&&Date.now()-wxAt<864e5?d.time.map((t,i)=>i).filter(i=>d.time[i]>today&&d.temperature_2m_max[i]!=null).slice(0,5):[];
+  $("days").hidden=!n.length;
+  $("days").innerHTML=n.map(i=>{const sn=d.snowfall_sum[i],mm=d.precipitation_sum[i],
+    p=sn>=.5?`${Math.round(sn)||1} ${T[lang].snow}`:mm>=.5?`${Math.round(mm)||1} mm`:"";
+    return `<div><div class="d">${new Date(d.time[i]+"T12:00Z").toLocaleDateString(T[lang].loc,{weekday:"short",day:"numeric",timeZone:"UTC"})}</div>${icon(d.weather_code[i])}<div><div class="hi">${deg(d.temperature_2m_max[i])}</div><div class="lo">${deg(d.temperature_2m_min[i])}</div></div><div class="p">${p}</div></div>`}).join("")}
+function drawWeather(){drawDays();
+  const ok=wx&&wx.current&&Date.now()-wxAt<108e5;$("weather").hidden=!ok;setTimeout(fit);if(!ok)return;const c=wx.current;
+  $("wt").textContent=deg(c.temperature_2m);
+  $("wd").innerHTML=`<b>${(WMO[c.weather_code]||["",""])[lang==="sv"?0:1]}</b><br>${T[lang].wind} ${Math.round(c.wind_speed_10m)} m/s`;
+  $("aur").hidden=kp==null;if(kp==null)return;
+  const a=wx.hourly?wx.hourly.cloud_cover:[c.cloud_cover],cl=a.reduce((x,y)=>x+y,0)/a.length;
+  let l=kp>=5?3:kp>=3?2:kp>=2?1:0;if(cl>80)l=0;else if(cl>50)l=Math.max(0,l-1);
+  $("aur").innerHTML=`<b>${T[lang].aur}</b><br>${T[lang].lv[l]} · ${T[lang].cl} ${Math.round(cl)} %`}
+setInterval(loadWeather,18e5);window.addEventListener("online",loadWeather);
+
+/* ---- Wi-Fi, stored only on this iPad ---- */
+const esc=s=>s.replace(/([\\;,:"])/g,"\\$1");
+function qr(id,t){if(typeof qrcode==="undefined")return;const q=qrcode(0,"M");q.addData(t);q.make();$(id).innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
+try{const h=location.hash;if(h.startsWith("#w=")&&localStorage.getItem("k167wifiFrom")!==h){  // a later change by hand wins
+  const w=JSON.parse(decodeURIComponent(escape(atob(h.slice(3).replace(/-/g,"+").replace(/_/g,"/")))));
+  if(w.s&&w.p){localStorage.setItem("k167wifi",JSON.stringify({s:w.s,p:w.p}));localStorage.setItem("k167wifiFrom",h)}}}catch(e){}
+function wifi(){let w=null;try{w=JSON.parse(localStorage.getItem("k167wifi"))}catch(e){}
+  const on=!!(w&&w.s);$("wifiOn").hidden=!on;$("wifiOff").hidden=on;$("wl").textContent=on?T[lang].scan:"Wi-Fi";if(!on)return;
+  $("ssid").textContent=w.s;$("pw").textContent=w.p;qr("qrWifi",`WIFI:T:WPA;S:${esc(w.s)};P:${esc(w.p)};;`)}
+let press;const br=$("brand");
+br.addEventListener("pointerdown",()=>{press=setTimeout(()=>{$("fS").value=$("ssid").textContent;$("fP").value=$("pw").textContent;$("setup").hidden=false},3000)});
+["pointerup","pointerleave","pointercancel"].forEach(e=>br.addEventListener(e,()=>clearTimeout(press)));
+document.addEventListener("contextmenu",e=>e.preventDefault());
+$("fC").onclick=()=>{$("setup").hidden=true};
+$("setup").onsubmit=e=>{e.preventDefault();localStorage.setItem("k167wifi",JSON.stringify({s:$("fS").value.trim(),p:$("fP").value.trim()}));document.activeElement.blur();$("setup").hidden=true;wifi()};
+function allQr(){qr("qrGuide","https://www.airbnb.com/s/guidebooks?refinement_paths%5B%5D=%2Fguidebooks%2F814444");wifi()}
+
+/* ---- background: still picture, easy on an old iPad ---- */
+(()=>{const W=1920,H=1440;let s=11;const R=()=>(s=s*16807%2147483647)/2147483647;let st="";
+ for(let i=0;i<200;i++)st+=`<circle cx="${(R()*W)|0}" cy="${(R()*H*.5)|0}" r="${(R()*1.4+.3).toFixed(1)}" fill="#fff" opacity="${(R()*.45+.1).toFixed(2)}"/>`;
+ const F=(b,a,z,c,g)=>{let d=`M0 ${H}L0 ${b}`;for(let x=0;x<=W+g;x+=g*(.6+R()*.8)){const h=a+R()*(z-a),w=h*.22,m=b-h*.45;d+=`L${(x-w)|0} ${b}L${(x-w*.55)|0} ${m|0}L${(x-w*.75)|0} ${m|0}L${x|0} ${(b-h)|0}L${(x+w*.75)|0} ${m|0}L${(x+w*.55)|0} ${m|0}L${(x+w)|0} ${b}`}return `<path d="${d}L${W} ${H}Z" fill="${c}"/>`};
+ $("bg").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02040b"/><stop offset=".55" stop-color="#071426"/><stop offset="1" stop-color="#0e2233"/></linearGradient><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="45"/></filter><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b5cff" stop-opacity="0"/><stop offset=".45" stop-color="#3fe0a8" stop-opacity=".85"/><stop offset="1" stop-color="#2bd38f" stop-opacity="0"/></linearGradient><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2c3d"/><stop offset="1" stop-color="#0a121c"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#s)"/>${st}<g filter="url(#b)"><path d="M-200 420C300 180 700 520 1100 300S1800 180 2200 380L2200 560C1700 420 1300 600 900 520S200 560-200 640Z" fill="url(#a)" opacity=".9"/><path d="M400 260C800 120 1200 360 1700 200L1750 330C1300 420 900 260 450 400Z" fill="#45f0b4" opacity=".45"/><path d="M1100 150C1400 90 1650 220 1950 120L1950 240C1650 300 1400 200 1100 260Z" fill="#9b6bff" opacity=".35"/></g><g transform="translate(0 300)"><path d="M0 800C220 700 380 690 560 760S900 640 1120 700S1500 600 1700 690S1880 720 1920 700L1920 1140L0 1140Z" fill="url(#n)"/></g>${F(1230,70,150,"#060b12",26)}${F(1320,110,210,"#03060b",34)}</svg>`})();
+
+/* ---- keep running ---- */
+let lock=null;async function keepAwake(){try{if("wakeLock"in navigator&&(!lock||lock.released))lock=await navigator.wakeLock.request("screen")}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();keepAwake();loadWeather()}});
+let sh=0;setInterval(()=>{sh=(sh+1)%4;const o=[[0,0],[5,3],[-4,5],[3,-4]][sh];$("stage").style.transform=`translate(${o[0]}px,${o[1]}px)`},3e5);
+// new version every 6 h, only when the site answers and nobody is typing
+setInterval(async()=>{if(!$("setup").hidden)return;try{const r=await fetch("./?v="+Date.now(),{cache:"no-store"});if(r.ok&&(await r.text()).includes("Kåbdalis 167</title>"))location.reload()}catch(e){}},216e5);
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+setLang("sv");show(0);fit();loadWeather();keepAwake();
+</script>
+<script async crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onload="allQr()"></script>
+</body>
+</html>
