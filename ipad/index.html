@@ -74,10 +74,10 @@ h1{font-family:var(--serif);font-weight:500;font-size:7.6rem;line-height:1;lette
 .v.mono{font-family:ui-monospace,Menlo,monospace}
 .hint{font-size:1.15rem;color:var(--ink-3);line-height:1.4}
 .gtxt{font-family:var(--serif);font-size:1.75rem;line-height:1.2}
-.two{display:flex;gap:1.6rem;margin-top:1.2rem}
-.two div{text-align:center;font-size:1.1rem;color:var(--ink-3)}
-.two .qr{width:9.5rem;height:9.5rem;margin-bottom:.5rem}
-.dtxt{font-size:1.3rem;color:var(--ink-2);line-height:1.4}
+#wifiOn{flex-direction:column-reverse;align-items:stretch;gap:1.5rem}
+#qrWifi{width:21rem;height:21rem;align-self:center}
+#wifiOn .pair{display:flex;justify-content:space-between;gap:1rem}
+#wifiOn .v{margin-bottom:0}
 .dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.5s}
 .night .dim{opacity:.72}
 form{position:fixed;inset:0;margin:auto;width:46rem;height:max-content;background:#10151f;border:1px solid var(--line);border-radius:1.5rem;padding:2.4rem;font-size:1.5rem;z-index:5;top:6rem;bottom:auto}
@@ -91,9 +91,8 @@ form button[type=button]{background:#2a3140;color:var(--ink)}
   .welcome,.info,.side{grid-column:1/3}
   .info{grid-row:3;align-self:end}
   .side{grid-row:4;display:grid;grid-template-columns:1fr 1fr}
-  #share{grid-column:1/3}
-  #share .row2{display:flex;align-items:center;justify-content:space-between;gap:2rem}
-  .two{margin-top:0}
+  .side .row{flex-direction:column-reverse;align-items:stretch;gap:1.4rem}
+  .side .qr{width:18rem;height:18rem;align-self:center}
   .panel{min-height:19rem}
 }
 </style>
@@ -114,9 +113,9 @@ form button[type=button]{background:#2a3140;color:var(--ink)}
   </section>
   <section class="info"><div class="tabs" id="tabs"></div><div class="panel" id="panel"></div></section>
   <aside class="side">
-    <div class="card"><div class="lbl">Wi-Fi</div>
+    <div class="card"><div class="lbl" id="wl">Wi-Fi</div>
       <div class="row" id="wifiOn" hidden>
-        <div class="grow"><div class="k">Network</div><div class="v" id="ssid"></div><div class="k">Password</div><div class="v mono" id="pw"></div><div class="hint">Or scan to connect</div></div>
+        <div class="grow"><div class="pair"><div><div class="k">Network</div><div class="v" id="ssid"></div></div><div><div class="k">Password</div><div class="v mono" id="pw"></div></div></div></div>
         <div class="qr" id="qrWifi"></div>
       </div>
       <div class="hint" id="wifiOff">Please message your host for the Wi-Fi password.</div>
@@ -124,10 +123,6 @@ form button[type=button]{background:#2a3140;color:var(--ink)}
     <div class="card"><div class="lbl">Fishing guide</div>
       <div class="row"><div class="grow"><div class="gtxt">Fishing, map, weather and live camera</div><div class="hint" style="margin-top:.8rem">Scan with your phone</div></div>
       <div class="qr" id="qrGuide"></div></div>
-    </div>
-    <div class="card" id="share"><div class="lbl">Share Forellen</div>
-      <div class="row2"><div class="dtxt">Enjoyed your stay? Tell a friend. Forellen is on Airbnb and Booking.com.</div>
-      <div class="two"><div><div class="qr" id="qrAirbnb"></div>Airbnb</div><div><div class="qr" id="qrBooking"></div>Booking.com</div></div></div>
     </div>
   </aside>
 </main>
@@ -203,7 +198,7 @@ setInterval(loadWeather,18e5);window.addEventListener("online",loadWeather);
 const esc=s=>s.replace(/([\\;,:"])/g,"\\$1");
 function qr(id,t){if(typeof qrcode==="undefined")return;const q=qrcode(0,"M");q.addData(t);q.make();$(id).innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
 function wifi(){let w=null;try{w=JSON.parse(localStorage.getItem("wifi"))}catch(e){}
-  const on=!!(w&&w.s);$("wifiOn").hidden=!on;$("wifiOff").hidden=on;if(!on)return;
+  const on=!!(w&&w.s);$("wifiOn").hidden=!on;$("wifiOff").hidden=on;$("wl").textContent=on?"Wi-Fi · scan to connect":"Wi-Fi";if(!on)return;
   $("ssid").textContent=w.s;$("pw").textContent=w.p;qr("qrWifi",`WIFI:T:WPA;S:${esc(w.s)};P:${esc(w.p)};;`)}
 let press;const br=$("brand");
 br.addEventListener("pointerdown",()=>{press=setTimeout(()=>{$("fS").value=$("ssid").textContent;$("fP").value=$("pw").textContent;$("setup").hidden=false},3000)});
@@ -211,7 +206,7 @@ br.addEventListener("pointerdown",()=>{press=setTimeout(()=>{$("fS").value=$("ss
 document.addEventListener("contextmenu",e=>e.preventDefault());
 $("fC").onclick=()=>{$("setup").hidden=true};
 $("setup").onsubmit=e=>{e.preventDefault();localStorage.setItem("wifi",JSON.stringify({s:$("fS").value.trim(),p:$("fP").value.trim()}));document.activeElement.blur();$("setup").hidden=true;wifi()};
-function allQr(){qr("qrGuide","https://forellenslussfors.se/");qr("qrAirbnb","https://www.airbnb.com/rooms/1067117208599760262");qr("qrBooking","https://www.booking.com/hotel/se/cozy-guesthouse-in-slussfors-swedish-lapland.html");wifi()}
+function allQr(){qr("qrGuide","https://forellenslussfors.se/");wifi()}
 
 /* ---- background: still picture, easy on an old iPad ---- */
 (()=>{const W=1920,H=1440;let s=11;const R=()=>(s=s*16807%2147483647)/2147483647;let st="";
