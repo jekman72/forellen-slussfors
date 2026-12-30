@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Welcome">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Welcome to Slussfors</title>
+<!--
+  Welcome screen for an iPad in the house (English only).
+  This page is public: no key codes, no guest names, no Wi-Fi password.
+  Wi-Fi is typed in once on the iPad: hold the name at the top left for 3 seconds.
+-->
+<style>
+:root{--ink:#f4f1ea;--ink-2:rgba(244,241,234,.78);--ink-3:rgba(244,241,234,.55);
+  --card:rgba(12,16,24,.62);--line:rgba(255,255,255,.12);--accent:#9fe3c4;
+  --serif:"Iowan Old Style","Palatino Nova",Palatino,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:min(1vw,1.333vh);background:#05070c;-webkit-text-size-adjust:none}
+body{position:fixed;inset:0;overflow:hidden;background:#05070c;color:var(--ink);font-family:-apple-system,system-ui,sans-serif;touch-action:manipulation}
+.bg,.bg svg,.shade{position:fixed;inset:0;width:100%;height:100%}
+.shade{background:linear-gradient(90deg,rgba(3,5,10,.72),rgba(3,5,10,.3) 60%,rgba(3,5,10,.4)),linear-gradient(0deg,rgba(3,5,10,.75),rgba(3,5,10,0) 55%)}
+.stage{position:fixed;inset:0;padding:3.6rem 3.6rem 3.4rem;display:grid;gap:2rem 3.2rem;
+  grid-template-columns:1fr 29rem;grid-template-rows:auto 1fr auto;transition:transform 2s ease}
+.brand{font-size:1.25rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2);font-weight:500;align-self:center;padding:1rem 1rem 1rem 0}
+.clock{display:flex;align-items:center;justify-content:flex-end;gap:1.4rem;white-space:nowrap}
+.clock .date{font-size:1.4rem;color:var(--ink-2)}
+.clock .time{font-size:3.8rem;font-weight:300;font-variant-numeric:tabular-nums}
+.welcome{grid-column:1;align-self:start;padding-top:1.5rem}
+.kicker{font-family:var(--serif);font-style:italic;font-size:2.8rem;color:var(--accent)}
+h1{font-family:var(--serif);font-weight:500;font-size:8.4rem;line-height:1;letter-spacing:-.02em}
+.sub{font-size:1.75rem;color:var(--ink-2);margin-top:1.4rem;font-weight:300;line-height:1.4;max-width:42rem}
+.weather{display:flex;gap:2.2rem;margin-top:2.6rem;align-items:center}
+.weather .t{font-size:4.4rem;font-weight:300;line-height:1}
+.weather .w{font-size:1.4rem;color:var(--ink-2);line-height:1.5}
+.weather b{color:var(--ink);font-weight:500}
+.weather .aur{border-left:1px solid var(--line);padding-left:2.2rem}
+.info{grid-column:1;grid-row:3;align-self:end}
+.tabs{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:1.8rem}
+.tab{font:500 1.3rem/1 -apple-system,system-ui,sans-serif;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:99rem;padding:1.15rem 1.5rem}
+.tab.on{color:#07130e;background:var(--accent);border-color:var(--accent)}
+.panel{min-height:21rem;transition:opacity .35s}
+.panel.fade{opacity:0}
+.panel h2{font-family:var(--serif);font-weight:500;font-size:2.9rem;margin-bottom:1.1rem}
+.panel ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.6rem}
+.panel li{font-size:1.55rem;line-height:1.38;color:var(--ink-2);padding-left:1.5rem;position:relative}
+.panel li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
+.panel li b{color:var(--ink);font-weight:600}
+.side{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:1.6rem;justify-content:flex-end}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1.8rem}
+.lbl{font-size:1.1rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1.2rem}
+.row{display:flex;gap:1.5rem;align-items:center}
+.row>.grow{flex:1;min-width:0}
+.qr{background:#fff;border-radius:.8rem;padding:.7rem;flex:none;width:11rem;height:11rem}
+.qr svg{display:block;width:100%;height:100%}
+.k{font-size:1.1rem;color:var(--ink-3)}
+.v{font-size:1.5rem;font-weight:600;margin:.1rem 0 .8rem;overflow-wrap:anywhere}
+.v.mono{font-family:ui-monospace,Menlo,monospace}
+.hint{font-size:1.15rem;color:var(--ink-3);line-height:1.4}
+.gtxt{font-family:var(--serif);font-size:1.75rem;line-height:1.2}
+.two{display:flex;gap:1.6rem;margin-top:1.2rem}
+.two div{text-align:center;font-size:1.1rem;color:var(--ink-3)}
+.two .qr{width:9.5rem;height:9.5rem;margin-bottom:.5rem}
+.dtxt{font-size:1.3rem;color:var(--ink-2);line-height:1.4}
+.dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.5s}
+.night .dim{opacity:.72}
+form{position:fixed;inset:0;margin:auto;width:46rem;height:max-content;background:#10151f;border:1px solid var(--line);border-radius:1.5rem;padding:2.4rem;font-size:1.5rem;z-index:5;top:6rem;bottom:auto}
+form h3{font-size:1.9rem;margin-bottom:1.4rem}
+form input{display:block;width:100%;font-size:max(16px,1.6rem);padding:1rem;margin:.4rem 0 1.4rem;border-radius:.8rem;border:1px solid var(--line);background:#05070c;color:var(--ink);-webkit-user-select:text;user-select:text}
+form button{font-size:1.5rem;padding:1rem 2rem;border-radius:.8rem;border:0;margin-right:1rem;background:var(--accent);color:#07130e}
+form button[type=button]{background:#2a3140;color:var(--ink)}
+@media (orientation:portrait){
+  html{font-size:min(1.333vw,.9vh)}
+  .stage{grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto}
+  .welcome,.info,.side{grid-column:1/3}
+  .info{grid-row:3;align-self:end}
+  .side{grid-row:4;display:grid;grid-template-columns:1fr 1fr}
+  #share{grid-column:1/3}
+  #share .row2{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+  .two{margin-top:0}
+  .panel{min-height:19rem}
+}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div><div class="shade"></div>
+<main class="stage" id="stage">
+  <div class="brand" id="brand">Slussfors · Lapland</div>
+  <div class="clock"><span class="date" id="date"></span><span class="time" id="time"></span></div>
+  <section class="welcome">
+    <div class="kicker">Welcome to</div>
+    <h1>Slussfors</h1>
+    <p class="sub">Fishing, forest and water right outside. Please make yourself at home!</p>
+    <div class="weather" id="weather" hidden>
+      <div class="t" id="wt"></div><div class="w" id="wd"></div><div class="w aur" id="aur" hidden></div>
+    </div>
+  </section>
+  <section class="info"><div class="tabs" id="tabs"></div><div class="panel" id="panel"></div></section>
+  <aside class="side">
+    <div class="card"><div class="lbl">Wi-Fi</div>
+      <div class="row" id="wifiOn" hidden>
+        <div class="grow"><div class="k">Network</div><div class="v" id="ssid"></div><div class="k">Password</div><div class="v mono" id="pw"></div><div class="hint">Or scan to connect</div></div>
+        <div class="qr" id="qrWifi"></div>
+      </div>
+      <div class="hint" id="wifiOff">Please message your host for the Wi-Fi password.</div>
+    </div>
+    <div class="card"><div class="lbl">Fishing guide</div>
+      <div class="row"><div class="grow"><div class="gtxt">Fishing, map, weather and live camera</div><div class="hint" style="margin-top:.8rem">Scan with your phone</div></div>
+      <div class="qr" id="qrGuide"></div></div>
+    </div>
+    <div class="card" id="share"><div class="lbl">Share Forellen</div>
+      <div class="row2"><div class="dtxt">Enjoyed your stay? Tell a friend. Forellen is on Airbnb and Booking.com.</div>
+      <div class="two"><div><div class="qr" id="qrAirbnb"></div>Airbnb</div><div><div class="qr" id="qrBooking"></div>Booking.com</div></div></div>
+    </div>
+  </aside>
+</main>
+<div class="dim"></div>
+<form id="setup" hidden autocomplete="off">
+  <h3>Wi-Fi shown to guests (saved on this iPad only)</h3>
+  <label>Network<input id="fS" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+  <label>Password<input id="fP" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+  <button type="submit">Save</button><button type="button" id="fC">Cancel</button>
+</form>
+<script>
+const SECTIONS=[
+ ["Arrival & departure",["<b>Check-in</b> from 2 pm","<b>Check-out</b> by 12 noon","Leave the key in the key box when you go","Message us if you would like a late check-out"]],
+ ["Before you leave",["Wash and put away the dishes","Empty the fridge and freezer","Take rubbish and glass to recycling","Vacuum and wipe the floors","Please do not clean fish indoors","Take your bed linen and towels with you"]],
+ ["House rules",["No smoking indoors","Pets welcome, please keep them off beds and sofas","Quiet hours after 10 pm","Maximum guests as booked"]],
+ ["Fishing & area",["<b>Fishing permits</b>, maps and tips at forellenslussfors.se","<b>Worms and maggots</b> at Slussforsboa next door","<b>The smoker</b> in the yard is free to use, bring your own wood","<b>Boats</b> via the fishing association, Daniel Bergfors +46 730 26 68 71","<b>Catch and release</b> what you will not eat","<b>Storuman</b> for shops and fuel"]],
+ ["Contact",["<b>Host</b> Jonas, via your booking app or e-mail","<b>Emergency</b> 112","<b>Medical advice</b> 1177"]]];
+const WMO={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Freezing fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",56:"Freezing drizzle",57:"Freezing drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Rain showers",81:"Rain showers",82:"Heavy showers",85:"Snow showers",86:"Heavy snow showers",95:"Thunderstorm",96:"Thunderstorm, hail",99:"Thunderstorm, hail"};
+const TZ="Europe/Stockholm",$=i=>document.getElementById(i);
+
+/* ---- sections: change by themselves, or tap ---- */
+let idx=0,holdUntil=0;
+$("tabs").innerHTML=SECTIONS.map((s,i)=>`<button class="tab" data-i="${i}">${s[0]}</button>`).join("");
+function show(i){idx=i;[...$("tabs").children].forEach((t,n)=>t.classList.toggle("on",n===i));
+  const p=$("panel");p.classList.add("fade");
+  setTimeout(()=>{const[h,l]=SECTIONS[idx];p.innerHTML=`<h2>${h}</h2><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`;p.classList.remove("fade")},300)}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){holdUntil=Date.now()+60000;show(+b.dataset.i)}});
+setInterval(()=>{if(Date.now()>holdUntil)show((idx+1)%SECTIONS.length)},15000);
+
+/* ---- clock, dimmed 23-06; a tap lights it up for a minute ---- */
+let awakeUntil=0;
+function tick(){const d=new Date();
+  $("time").textContent=d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:TZ});
+  $("date").textContent=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:TZ});
+  const h=+d.toLocaleString("en-GB",{hour:"2-digit",hour12:false,timeZone:TZ});
+  document.body.classList.toggle("night",(h>=23||h<6)&&Date.now()>awakeUntil)}
+document.addEventListener("pointerdown",()=>{awakeUntil=Date.now()+60000;tick();keepAwake()});
+setInterval(tick,5000);
+
+/* ---- weather: keeps the last reading for 3 h without internet ---- */
+let wx=null,kp=null,wxAt=0;
+const get=u=>{const c=new AbortController();setTimeout(()=>c.abort(),15000);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()})};
+async function loadWeather(){
+  try{wx=await get("https://api.open-meteo.com/v1/forecast?latitude=65.43&longitude=16.25&current=temperature_2m,weather_code,wind_speed_10m,cloud_cover&hourly=cloud_cover&forecast_hours=12&wind_speed_unit=ms&timezone=auto");wxAt=Date.now()}catch(e){}
+  try{const j=await get("https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"),now=Date.now();
+    const r=(Array.isArray(j[0])?j.slice(1).map(a=>({t:a[0],kp:+a[1]})):j.map(o=>({t:o.time_tag,kp:+o.kp}))).filter(o=>{const t=Date.parse(o.t.replace(" ","T")+"Z");return t>=now-108e5&&t<=now+432e5});
+    kp=r.length?Math.max(...r.map(o=>o.kp)):null}catch(e){kp=null}
+  drawWeather()}
+function drawWeather(){
+  const ok=wx&&wx.current&&Date.now()-wxAt<108e5;$("weather").hidden=!ok;if(!ok)return;const c=wx.current;
+  $("wt").textContent=Math.round(c.temperature_2m)+"°";
+  $("wd").innerHTML=`<b>${WMO[c.weather_code]||""}</b><br>Wind ${Math.round(c.wind_speed_10m)} m/s`;
+  $("aur").hidden=kp==null;if(kp==null)return;
+  const a=wx.hourly?wx.hourly.cloud_cover:[c.cloud_cover],cl=a.reduce((x,y)=>x+y,0)/a.length;
+  let l=kp>=5?3:kp>=3?2:kp>=2?1:0;if(cl>80)l=0;else if(cl>50)l=Math.max(0,l-1);
+  $("aur").innerHTML=`<b>Northern lights tonight</b><br>${["Low chance","Some chance","Good chance","Very good chance"][l]} · clouds ${Math.round(cl)} %`}
+setInterval(loadWeather,18e5);window.addEventListener("online",loadWeather);
+
+/* ---- Wi-Fi, stored only on this iPad ---- */
+const esc=s=>s.replace(/([\\;,:"])/g,"\\$1");
+function qr(id,t){if(typeof qrcode==="undefined")return;const q=qrcode(0,"M");q.addData(t);q.make();$(id).innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
+function wifi(){let w=null;try{w=JSON.parse(localStorage.getItem("wifi"))}catch(e){}
+  const on=!!(w&&w.s);$("wifiOn").hidden=!on;$("wifiOff").hidden=on;if(!on)return;
+  $("ssid").textContent=w.s;$("pw").textContent=w.p;qr("qrWifi",`WIFI:T:WPA;S:${esc(w.s)};P:${esc(w.p)};;`)}
+let press;const br=$("brand");
+br.addEventListener("pointerdown",()=>{press=setTimeout(()=>{$("fS").value=$("ssid").textContent;$("fP").value=$("pw").textContent;$("setup").hidden=false},3000)});
+["pointerup","pointerleave","pointercancel"].forEach(e=>br.addEventListener(e,()=>clearTimeout(press)));
+document.addEventListener("contextmenu",e=>e.preventDefault());
+$("fC").onclick=()=>{$("setup").hidden=true};
+$("setup").onsubmit=e=>{e.preventDefault();localStorage.setItem("wifi",JSON.stringify({s:$("fS").value.trim(),p:$("fP").value.trim()}));document.activeElement.blur();$("setup").hidden=true;wifi()};
+function allQr(){qr("qrGuide","https://forellenslussfors.se/");qr("qrAirbnb","https://www.airbnb.com/rooms/1067117208599760262");qr("qrBooking","https://www.booking.com/hotel/se/cozy-guesthouse-in-slussfors-swedish-lapland.html");wifi()}
+
+/* ---- background: still picture, easy on an old iPad ---- */
+(()=>{const W=1920,H=1440;let s=11;const R=()=>(s=s*16807%2147483647)/2147483647;let st="";
+ for(let i=0;i<200;i++)st+=`<circle cx="${(R()*W)|0}" cy="${(R()*H*.5)|0}" r="${(R()*1.4+.3).toFixed(1)}" fill="#fff" opacity="${(R()*.45+.1).toFixed(2)}"/>`;
+ const F=(b,a,z,c,g)=>{let d=`M0 ${H}L0 ${b}`;for(let x=0;x<=W+g;x+=g*(.6+R()*.8)){const h=a+R()*(z-a),w=h*.22,m=b-h*.45;d+=`L${(x-w)|0} ${b}L${(x-w*.55)|0} ${m|0}L${(x-w*.75)|0} ${m|0}L${x|0} ${(b-h)|0}L${(x+w*.75)|0} ${m|0}L${(x+w*.55)|0} ${m|0}L${(x+w)|0} ${b}`}return `<path d="${d}L${W} ${H}Z" fill="${c}"/>`};
+ $("bg").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b1a"/><stop offset=".3" stop-color="#1b2342"/><stop offset=".48" stop-color="#5a4458"/><stop offset=".6" stop-color="#d08a5c"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a55"/><stop offset=".25" stop-color="#3a3348"/><stop offset="1" stop-color="#090c16"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#s)"/>${st}<clipPath id="u"><rect width="${W}" height="850"/></clipPath><g clip-path="url(#u)">${F(842,40,95,"#0f0f1c",20)}${F(850,70,170,"#06070e",34)}</g><rect y="850" width="${W}" height="${H-850}" fill="url(#l)"/></svg>`})();
+
+/* ---- keep running ---- */
+let lock=null;async function keepAwake(){try{if("wakeLock"in navigator&&(!lock||lock.released))lock=await navigator.wakeLock.request("screen")}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();keepAwake();loadWeather()}});
+let sh=0;setInterval(()=>{sh=(sh+1)%4;const o=[[0,0],[5,3],[-4,5],[3,-4]][sh];$("stage").style.transform=`translate(${o[0]}px,${o[1]}px)`},3e5);
+// new version every 6 h, only when the site answers and nobody is typing
+setInterval(async()=>{if(!$("setup").hidden)return;try{const r=await fetch("./?v="+Date.now(),{cache:"no-store"});if(r.ok&&(await r.text()).includes("Welcome to Slussfors"))location.reload()}catch(e){}},216e5);
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+show(0);tick();wifi();loadWeather();keepAwake();
+</script>
+<script async crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onload="allQr()"></script>
+</body>
+</html>
