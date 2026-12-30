@@ -94,7 +94,7 @@ form button[type=button]{background:#2a3140;color:var(--ink)}
   .side{grid-row:4;display:grid;grid-template-columns:1fr 1fr}
   .side .row{flex-direction:column-reverse;align-items:stretch;gap:1.4rem}
   .side .qr{width:18rem;height:18rem;align-self:center}
-  .panel{min-height:19rem}
+  .panel{min-height:20.6rem}
 }
 </style>
 </head>
@@ -144,12 +144,19 @@ const SECTIONS=[
 const WMO={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Freezing fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",56:"Freezing drizzle",57:"Freezing drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Rain showers",81:"Rain showers",82:"Heavy showers",85:"Snow showers",86:"Heavy snow showers",95:"Thunderstorm",96:"Thunderstorm, hail",99:"Thunderstorm, hail"};
 const TZ="Europe/Stockholm",$=i=>document.getElementById(i);
 
+/* ---- size after the height that is really visible: vh is too tall in Safari on iPad ---- */
+function fit(){const w=innerWidth,h=innerHeight,e=document.documentElement;
+  let f=h>w?Math.min(w*.01333,h*.0088):Math.min(w*.01,h*.01333);e.style.fontSize=f+"px";
+  const low=()=>Math.max(...[".side",".info"].map(q=>{const x=document.querySelector(q);return x.offsetTop+x.offsetHeight}));
+  for(let i=0;i<15&&low()>h-f;i++){f*=.98;e.style.fontSize=f+"px"}}
+["resize","orientationchange","pageshow"].forEach(e=>addEventListener(e,()=>{fit();setTimeout(fit,400)}));
+
 /* ---- sections: change by themselves, or tap ---- */
 let idx=0,holdUntil=0;
 $("tabs").innerHTML=SECTIONS.map((s,i)=>`<button class="tab" data-i="${i}">${s[0]}</button>`).join("");
 function show(i){idx=i;[...$("tabs").children].forEach((t,n)=>t.classList.toggle("on",n===i));
   const p=$("panel");p.classList.add("fade");
-  setTimeout(()=>{const[h,l]=SECTIONS[idx];p.innerHTML=`<h2>${h}</h2><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`;p.classList.remove("fade")},300)}
+  setTimeout(()=>{const[h,l]=SECTIONS[idx];p.innerHTML=`<h2>${h}</h2><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`;p.classList.remove("fade");fit()},300)}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){holdUntil=Date.now()+60000;show(+b.dataset.i)}});
 setInterval(()=>{if(Date.now()>holdUntil)show((idx+1)%SECTIONS.length)},15000);
 
@@ -186,7 +193,7 @@ function drawDays(){const d=wx&&wx.daily,today=new Date().toLocaleDateString("sv
     p=sn>=.5?`${Math.round(sn)||1} cm snow`:mm>=.5?`${Math.round(mm)||1} mm`:"";
     return `<div><div class="d">${new Date(d.time[i]+"T12:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",timeZone:"UTC"})}</div>${icon(d.weather_code[i])}<div><div class="hi">${deg(d.temperature_2m_max[i])}</div><div class="lo">${deg(d.temperature_2m_min[i])}</div></div><div class="p">${p}</div></div>`}).join("")}
 function drawWeather(){drawDays();
-  const ok=wx&&wx.current&&Date.now()-wxAt<108e5;$("weather").hidden=!ok;if(!ok)return;const c=wx.current;
+  const ok=wx&&wx.current&&Date.now()-wxAt<108e5;$("weather").hidden=!ok;setTimeout(fit);if(!ok)return;const c=wx.current;
   $("wt").textContent=deg(c.temperature_2m);
   $("wd").innerHTML=`<b>${WMO[c.weather_code]||""}</b><br>Wind ${Math.round(c.wind_speed_10m)} m/s`;
   $("aur").hidden=kp==null;if(kp==null)return;
@@ -225,7 +232,7 @@ let sh=0;setInterval(()=>{sh=(sh+1)%4;const o=[[0,0],[5,3],[-4,5],[3,-4]][sh];$(
 // new version every 6 h, only when the site answers and nobody is typing
 setInterval(async()=>{if(!$("setup").hidden)return;try{const r=await fetch("./?v="+Date.now(),{cache:"no-store"});if(r.ok&&(await r.text()).includes("Welcome to Slussfors"))location.reload()}catch(e){}},216e5);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-show(0);tick();wifi();loadWeather();keepAwake();
+fit();show(0);tick();wifi();loadWeather();keepAwake();
 </script>
 <script async crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onload="allQr()"></script>
 </body>
