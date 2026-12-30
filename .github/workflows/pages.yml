@@ -39,6 +39,11 @@ jobs:
           EOF
           python3 tools/update_availability.py
 
+      - name: Refresh ski timetable (once a day)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 tools/update_ski.py k167/ski.json
+
       - name: Assemble public files
         run: |
           mkdir -p _site
