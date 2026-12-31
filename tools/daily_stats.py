@@ -14,6 +14,7 @@ import json
 import os
 import ssl
 import sys
+import time
 import urllib.request
 from collections import Counter
 
@@ -52,13 +53,27 @@ def gql(token, query, variables):
     return out["data"]["viewer"]["accounts"][0]
 
 
-Q = """query($acc: String!, $from: Date!, $to: Date!, $host: String!) {
+# One day per request: over a longer range Cloudflare may answer from a very coarse
+# sample (1 in 1000), which made most days look like 0 visits.
+Q = """query($acc: String!, $day: Date!, $host: String!) {
   viewer { accounts(filter: {accountTag: $acc}) {
-    days: rumPageloadEventsAdaptiveGroups(limit: 100, filter: {date_geq: $from, date_leq: $to, requestHost: $host}) {
-      count sum { visits } dimensions { date } }
-    detail: rumPageloadEventsAdaptiveGroups(limit: 1000, filter: {date: $to, requestHost: $host}) {
+    total: rumPageloadEventsAdaptiveGroups(limit: 1, filter: {date: $day, requestHost: $host}) {
+      count sum { visits } avg { sampleInterval } }
+    detail: rumPageloadEventsAdaptiveGroups(limit: 1000, filter: {date: $day, requestHost: $host}) {
       count sum { visits } dimensions { countryName refererHost requestPath deviceType } }
   } } }"""
+MAX_SAMPLE = 20  # coarser than 1 in 20 is too rough to report
+
+
+def fetch_day(token, day, tries=1):
+    """(visits, page views, detail rows) for one day, or None if there is no usable answer."""
+    for i in range(tries):
+        if i: time.sleep(15)
+        acc = gql(token, Q, {"acc": ACCOUNT, "day": day.isoformat(), "host": HOST})
+        t = acc["total"]
+        if t and t[0]["count"] and t[0]["avg"]["sampleInterval"] <= MAX_SAMPLE:
+            return t[0]["sum"]["visits"], t[0]["count"], acc["detail"]
+    return None
 
 
 def push(text):
@@ -77,15 +92,18 @@ PUSH = "--push" in sys.argv
 def main():
     day = dt.date.fromisoformat(ARGS[0]) if ARGS else dt.date.today() - dt.timedelta(days=1)
     token = open(TOKEN_FILE).read().strip()
-    acc = gql(token, Q, {"acc": ACCOUNT, "from": (day - dt.timedelta(days=7)).isoformat(),
-                         "to": day.isoformat(), "host": HOST})
-    per_day = {g["dimensions"]["date"]: (g["sum"]["visits"], g["count"]) for g in acc["days"]}
-    visits, views = per_day.get(day.isoformat(), (0, 0))
-    prev = [per_day.get((day - dt.timedelta(days=i)).isoformat(), (0, 0))[0] for i in range(1, 8)]
-    avg = sum(prev) / 7
+    got = fetch_day(token, day, tries=3)
+    prev = [r[0] for r in (fetch_day(token, day - dt.timedelta(days=i)) for i in range(1, 8)) if r]
+    if got is None:  # nothing came back: say so instead of claiming 0 visits
+        text = f"{day.strftime('%-d/%-m')}: Cloudflare gav inga siffror (0 besök eller fel i mätningen)"
+        print(text)
+        if PUSH: push(text)
+        return
+    visits, views, detail = got
+    avg = sum(prev) / len(prev) if prev else 0
 
     c_country, c_ref, c_path, c_lang, c_dev = Counter(), Counter(), Counter(), Counter(), Counter()
-    for g in acc["detail"]:
+    for g in detail:
         d, v = g["dimensions"], g["count"]  # page views, so details show even without "visits"
         c_country[COUNTRY_SV.get(d["countryName"], d["countryName"] or "?")] += v
         ref = (d["refererHost"] or "direkt").replace("www.", "")
@@ -102,7 +120,7 @@ def main():
         c_dev["mobil" if (d["deviceType"] or "").lower() == "mobile" else "dator"] += v
 
     def top(c, n=3): return ", ".join(f"{k} {v}" for k, v in c.most_common(n)) or "-"
-    trend = "" if avg == 0 else f" (snitt 7 d: {avg:.1f})"
+    trend = "" if avg == 0 else f" (snitt {len(prev)} d: {avg:.0f})"
     lines = [f"{day.strftime('%-d/%-m')}: {visits} besök, {views} sidvisningar{trend}"]
     if views:
         lines.append("Länder: " + top(c_country))
